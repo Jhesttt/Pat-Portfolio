@@ -212,7 +212,7 @@ Two families, both from Google Fonts through `next/font`.
 - **Display: Fredoka.** A rounded, friendly face for headings and the hero. Carried over from v1.
 - **Body: Nunito Sans.** Highly readable at small sizes, with soft terminals that match the rounded shapes.
 
-`TODO:` confirm the pairing at the Phase 1 checkpoint. The styleguide renders three pairings (Fredoka + Nunito Sans, Baloo 2 + DM Sans, Quicksand + Atkinson Hyperlegible Next) and the build uses the first one.
+`TODO:` confirm the pairing at the Phase 1 checkpoint. The styleguide renders three pairings (Fredoka + Nunito Sans, Baloo 2 + DM Sans, Quicksand + Lexend) and the build uses the first one.
 
 Body text is at least 16px with a line height of about 1.6. `body-sm` (14px) is for captions and badges only. Below 640px the display and h1 sizes step down (display to 2.5rem, h1 to 2.25rem, h2 to 1.75rem) so headings never overflow a 360px screen.
 
@@ -228,6 +228,8 @@ Depth is soft and shallow. Shadows are tinted with `ink` at low opacity, never p
 
 - **Rest:** a faint, wide shadow that separates cards from the cream page.
 - **Lift:** on hover, cards rise 2px with a slightly larger shadow.
+
+Images get a 1px edge in pure black at 10% opacity (`--image-edge`). It is deliberately untinted, because a tinted edge picks up the surface colour and looks like dirt. This is the one colour that lives outside the palette tokens.
 
 Shadows are defined in the theme file as `--shadow-soft` and `--shadow-lift`, built from the `ink` token with `color-mix`, so no hex values appear in components.
 

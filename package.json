@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "contrast": "node scripts/check-contrast.mjs",
     "design:lint": "npx -y -p @google/design.md@0.4.0 designmd lint DESIGN.md",
     "design:tokens": "npx -y -p @google/design.md@0.4.0 designmd export --format css-tailwind DESIGN.md > src/styles/tokens.css",

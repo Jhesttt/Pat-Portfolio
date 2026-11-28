@@ -39,6 +39,9 @@
     0 2px 4px color-mix(in oklab, var(--color-ink) 8%, transparent),
     0 16px 32px -12px color-mix(in oklab, var(--color-ink) 28%, transparent);
 
+  /* Edge drawn around images (see DESIGN.md, Elevation & Depth). */
+  --image-edge: oklch(0 0 0 / 0.1);
+
   /* Motion: 150 / 200 / 300ms, ease-out. */
   --duration-fast: 150ms;
   --duration-base: 200ms;
@@ -124,10 +127,21 @@
     color: var(--color-ink);
   }
 
-  /* Subtle edge on images for consistent depth (pure black at 10%). */
+  /* Subtle edge on images for consistent depth. Pure black at 10% on purpose: a tinted edge reads as dirt. */
   img {
-    outline: 1px solid oklch(0 0 0 / 0.1);
+    outline: 1px solid var(--image-edge);
     outline-offset: -1px;
+  }
+
+  /* No double-tap-zoom delay on controls, and a deliberate tap highlight instead of the browser default. */
+  a,
+  button,
+  input,
+  textarea,
+  label,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: color-mix(in oklab, var(--color-accent-rose) 20%, transparent);
   }
 }
 

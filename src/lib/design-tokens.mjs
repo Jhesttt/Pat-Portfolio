@@ -33,7 +33,7 @@ export const AA_UI = 3;
  * @returns {Record<string, string>} token name to lowercase hex
  */
 export function readDesignColors(file = "DESIGN.md") {
-  const text = readFileSync(file, "utf8");
+  const text = readFileSync(/*turbopackIgnore: true*/ file, "utf8");
   const frontMatter = text.split(/^---\s*$/m)[1] ?? "";
   /** @type {Record<string, string>} */
   const colors = {};
@@ -64,7 +64,7 @@ export function readDesignColors(file = "DESIGN.md") {
  * @returns {Record<string, string>}
  */
 export function readThemeColors(file = "src/styles/tokens.css") {
-  const text = readFileSync(file, "utf8");
+  const text = readFileSync(/*turbopackIgnore: true*/ file, "utf8");
   /** @type {Record<string, string>} */
   const colors = {};
   for (const match of text.matchAll(/--color-([\w-]+):\s*(#[0-9a-fA-F]{6})/g)) {
