@@ -299,7 +299,7 @@ A header toggle switches the whole palette. The first visit follows the system s
 - **Page and surfaces:** a deep plum-black page (`dark-bg`) with raised cards one step lighter. Petal and mist become dim rose and teal tints.
 - **Text:** `dark-ink` is a soft white and `dark-ink-soft` a muted lilac.
 - **Accents flip to light:** `dark-accent-rose` is a light pink, so the primary button becomes light pink with dark text (`dark-on-accent`) and links stay readable. The same token is the focus ring.
-- **Shadows:** none (user feedback, 2026-12-17). Raised surfaces stand out by their lighter fill alone. Only `shadow-lift` keeps a white hairline at 16%, so hovered cards and the menu drawer still get an edge. The image edge becomes white at 10%.
+- **Shadows:** none at all (user feedback, 2026-12-17). Raised surfaces stand out by their lighter fill, hovered cards by their 2px lift and the menu drawer by the dimmed page behind it. The image edge becomes white at 10%.
 
 `npm run contrast` runs the same pairings against the dark twins and fails if a base token has no dark twin or no mapping.
 
@@ -346,6 +346,8 @@ Subtle and purposeful, 150–300ms, ease-out.
 - Cards: a 2px hover lift.
 - Buttons: a small press (scale to 0.96) on `:active`.
 - Mobile menu: the drawer slides in from the right over 300ms with a fading scrim.
+- Journey timeline: as it scrolls into view the line draws across (down, on phones) over 800ms, the one motion allowed past 300ms, and the four milestones fade up 220ms apart behind it. The "Now" dot pings three times (4.8s).
+- Hobby tiles: lift 4px and tilt 1.5° on hover, alternating left and right, while the icon wiggles once (0.5s).
 
 Under `prefers-reduced-motion: reduce`, all transitions and animations are removed and nothing moves. No scroll hijacking, no parallax, no 3D.
 

@@ -49,6 +49,24 @@
   /* Decorative loops stop after two cycles (4.8s), inside the 5 seconds WCAG 2.2.2 allows without a pause control. */
   --animate-float: float 2.4s ease-in-out 2;
   --animate-wave: wave 1.2s ease-in-out 0.6s 2;
+  /* A quick one-off wiggle for hover, used on the hobby icons. */
+  --animate-wiggle: wiggle 0.5s ease-in-out;
+
+  @keyframes wiggle {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    25% {
+      rotate: -12deg;
+    }
+    50% {
+      rotate: 9deg;
+    }
+    75% {
+      rotate: -4deg;
+    }
+  }
 
   @keyframes float {
     0%,
@@ -138,11 +156,11 @@
   --color-primary: var(--color-dark-accent-rose);
 
   /*
-   * No shadows in dark mode (user feedback, 2026-12-17). Raised surfaces stand out by their lighter fill alone.
-   * shadow-lift keeps a faint hairline so hovered cards and the menu drawer still get an edge.
+   * No shadows at all in dark mode (user feedback, 2026-12-17). Raised surfaces stand out by their lighter fill,
+   * hovered cards by their 2px lift, and the menu drawer by the dimmed page behind it.
    */
   --shadow-soft: none;
-  --shadow-lift: 0 0 0 1px oklch(1 0 0 / 0.16);
+  --shadow-lift: none;
 
   /* The image edge flips to white so it still reads against a dark surface. */
   --image-edge: oklch(1 0 0 / 0.1);
@@ -246,9 +264,66 @@
     transition-delay: var(--reveal-delay, 0ms);
   }
 
-  html[data-reveal="ready"] [data-reveal]:not([data-revealed]) {
+  html[data-reveal="ready"] [data-reveal]:not([data-revealed]):not([data-reveal="group"]) {
     opacity: 0;
     translate: 0 12px;
+  }
+
+  /*
+   * Group reveal: the container stays put and its parts animate instead. Used by the journey timeline:
+   * the line draws across (or down, on phones), then each milestone fades up in turn.
+   */
+  .reveal-child {
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      translate var(--duration-slow) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal-line-x,
+  .reveal-line-y {
+    transition: scale 800ms var(--ease-out) 100ms;
+  }
+
+  .reveal-line-x {
+    transform-origin: left center;
+  }
+
+  .reveal-line-y {
+    transform-origin: center top;
+  }
+
+  html[data-reveal="ready"] [data-reveal="group"]:not([data-revealed]) .reveal-child {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  html[data-reveal="ready"] [data-reveal="group"]:not([data-revealed]) .reveal-line-x {
+    scale: 0 1;
+  }
+
+  html[data-reveal="ready"] [data-reveal="group"]:not([data-revealed]) .reveal-line-y {
+    scale: 1 0;
+  }
+
+  /* The "now" milestone pings three times once the timeline is in view (4.8s, inside WCAG 2.2.2's 5 seconds). */
+  [data-revealed] .now-ping {
+    animation: ping-soft 1.6s var(--ease-out) 1s 3;
+  }
+}
+
+.now-ping {
+  opacity: 0;
+}
+
+@keyframes ping-soft {
+  0% {
+    opacity: 0.6;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.9;
   }
 }
 

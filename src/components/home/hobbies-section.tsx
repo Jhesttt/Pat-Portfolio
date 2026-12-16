@@ -1,0 +1,53 @@
+import { BookOpen, Gamepad2, Laptop, Palette, type LucideIcon } from "lucide-react";
+import { Card, type CardTone } from "@/components/ui/card";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { hobbies, type Hobby } from "@/content/about";
+import { revealDelay } from "@/lib/reveal";
+
+const icons: Record<Hobby["icon"], LucideIcon> = {
+  book: BookOpen,
+  gamepad: Gamepad2,
+  palette: Palette,
+  laptop: Laptop,
+};
+
+const tones: CardTone[] = ["petal", "mist", "white", "petal"];
+
+// Tiles lean alternate ways on hover, like stickers on a desk.
+const tilt = ["motion-safe:hover:rotate-[-1.5deg]", "motion-safe:hover:rotate-[1.5deg]"];
+
+/** Personality, kept short: four tiles that lift and tilt on hover while the icon wiggles. */
+export function HobbiesSection() {
+  return (
+    <section
+      aria-labelledby="hobbies-title"
+      className="mx-auto mt-3xl w-full max-w-6xl px-md md:mt-4xl md:px-lg"
+    >
+      <SectionHeading id="hobbies-title" intro="What I'm up to when I'm not building websites.">
+        Off the clock
+      </SectionHeading>
+      <ul className="grid gap-md sm:grid-cols-2 lg:grid-cols-4">
+        {hobbies.map((hobby, i) => {
+          const Icon = icons[hobby.icon];
+          return (
+            <li key={hobby.title} data-reveal style={revealDelay(i)}>
+              <Card
+                tone={tones[i % tones.length]}
+                className={`group h-full transition-[translate,rotate] duration-200 ease-out motion-safe:hover:-translate-y-1 ${tilt[i % 2]}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex size-12 items-center justify-center rounded-full bg-surface-white text-accent-rose"
+                >
+                  <Icon size={24} strokeWidth={2} className="motion-safe:group-hover:animate-wiggle" />
+                </span>
+                <h3 className="mt-md text-body-lg">{hobby.title}</h3>
+                <p className="mt-1 text-body-sm text-ink-soft">{hobby.line}</p>
+              </Card>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
