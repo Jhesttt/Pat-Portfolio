@@ -50,10 +50,10 @@ export const timeline: Milestone[] = [
 export type Hobby = {
   title: string;
   line: string;
-  icon: "book" | "gamepad" | "palette" | "laptop";
+  icon: "book" | "gamepad" | "palette" | "film";
 };
 
-/** From v1's hobbies paragraph, cut down. TODO: Patricia confirms the wording. */
+/** From v1's hobbies paragraph, cut down, with movies and Valorant added by the user (2026-12-17). TODO: Patricia confirms the wording. */
 export const hobbies: Hobby[] = [
   {
     title: "Anime and manga",
@@ -62,7 +62,7 @@ export const hobbies: Hobby[] = [
   },
   {
     title: "Games",
-    line: "Genshin Impact, Honkai: Star Rail and Wuthering Waves.",
+    line: "Genshin Impact, Honkai: Star Rail, Wuthering Waves and Valorant.",
     icon: "gamepad",
   },
   {
@@ -71,8 +71,8 @@ export const hobbies: Hobby[] = [
     icon: "palette",
   },
   {
-    title: "Coding for fun",
-    line: "Little side projects, just to try out an idea.",
-    icon: "laptop",
+    title: "Movies",
+    line: "Marvel films and horror movies.",
+    icon: "film",
   },
 ];
