@@ -4,6 +4,10 @@ export const profile = {
   /** One line for the hero. Short on purpose. */
   intro:
     "I build clean, friendly websites with HTML, CSS, JavaScript and WordPress, and I'm looking for my first web developer role.",
+  /** Hero speech bubble. v1's portrait said "Hello, I'm Pat!". */
+  greeting: "Hello, I'm Pat!",
+  /** Three tools shown as stickers around the portrait. Must also appear in src/content/skills.ts. */
+  heroStickers: ["HTML", "WordPress", "React"],
   /** TODO: confirm Patricia wants this availability line shown. */
   availability: "Open to junior web developer roles",
   /**

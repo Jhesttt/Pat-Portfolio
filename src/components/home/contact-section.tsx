@@ -18,7 +18,7 @@ export function ContactSection() {
         >
           Say hello
         </SectionHeading>
-        <Card>
+        <Card data-reveal>
           <ContactForm />
         </Card>
       </div>

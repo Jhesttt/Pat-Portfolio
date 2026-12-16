@@ -6,6 +6,13 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { cv } from "@/content/links";
 import { profile } from "@/content/profile";
 
+// Where each sticker sits around the portrait, with a slight tilt and a staggered float.
+const stickerPlacement = [
+  "-right-3 top-[38%] rotate-[6deg] motion-safe:[animation-delay:200ms] sm:-right-8",
+  "-left-3 bottom-[18%] rotate-[-5deg] motion-safe:[animation-delay:700ms] sm:-left-8",
+  "right-[12%] -bottom-3 rotate-[3deg] motion-safe:[animation-delay:1100ms]",
+];
+
 export function Hero() {
   const { portrait } = profile;
   return (
@@ -41,9 +48,12 @@ export function Hero() {
         </div>
 
         <div className="relative isolate mx-auto w-full max-w-[15rem] sm:max-w-[20rem] md:max-w-[24rem]">
-          {/* Blobs peek out from behind the portrait. They stay inside the content width so nothing is cut off. */}
-          <Blob tone="blush" className="absolute -bottom-4 -left-4 -z-10 size-3/5" />
-          <Blob tone="sky" className="absolute -right-4 -top-4 -z-10 size-1/2" />
+          {/* Blobs peek out from behind the portrait and stay inside the content width, so nothing is cut off. */}
+          <Blob tone="blush" className="absolute -bottom-4 -left-4 -z-10 size-3/5 motion-safe:animate-float" />
+          <Blob
+            tone="sky"
+            className="absolute -right-4 -top-4 -z-10 size-1/2 motion-safe:animate-float motion-safe:[animation-delay:400ms]"
+          />
           {portrait ? (
             <Image
               src={portrait.src}
@@ -60,6 +70,30 @@ export function Hero() {
               <p className="text-body-sm font-semibold text-ink-soft">Portrait coming soon</p>
             </div>
           )}
+
+          {/* Greeting bubble, carried over from v1's "Hello, I'm Pat!". Decorative: the h1 already names her. */}
+          <p
+            aria-hidden="true"
+            className="absolute -left-4 top-2 flex rotate-[-4deg] items-center gap-1.5 rounded-lg rounded-bl-sm bg-surface-white px-3 py-2 font-display text-body-md font-semibold text-ink shadow-soft sm:-left-10 sm:top-4 sm:text-body-lg"
+          >
+            {profile.greeting}
+            <span className="inline-block origin-[70%_80%] motion-safe:animate-wave">👋</span>
+          </p>
+
+          {/* Skill stickers. Decorative: the Skills section lists the same tools as text. */}
+          {stickerPlacement.map((place, i) => {
+            const label = profile.heroStickers[i];
+            if (!label) return null;
+            return (
+              <span
+                key={label}
+                aria-hidden="true"
+                className={`absolute rounded-full bg-surface-white px-3 py-1.5 text-body-sm font-bold text-accent-blue shadow-soft motion-safe:animate-float ${place}`}
+              >
+                {label}
+              </span>
+            );
+          })}
         </div>
       </div>
     </section>

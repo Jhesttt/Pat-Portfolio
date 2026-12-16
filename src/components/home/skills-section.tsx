@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { skillGroups } from "@/content/skills";
+import { revealDelay } from "@/lib/reveal";
 
 const icons: Record<string, LucideIcon> = {
   "Front end": Code,
@@ -22,10 +23,10 @@ export function SkillsSection() {
         Skills
       </SectionHeading>
       <ul className="grid gap-lg sm:grid-cols-2 lg:grid-cols-3">
-        {skillGroups.map((group) => {
+        {skillGroups.map((group, i) => {
           const Icon = icons[group.title] ?? Code;
           return (
-            <li key={group.title}>
+            <li key={group.title} data-reveal style={revealDelay(i)}>
               <Card as="div" className="h-full">
                 <div className="flex items-center gap-3">
                   <span

@@ -3,6 +3,7 @@ import { ProjectCard } from "@/components/project-card";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { featuredProjects } from "@/content/projects";
+import { revealDelay } from "@/lib/reveal";
 
 export function FeaturedProjects() {
   return (
@@ -17,8 +18,8 @@ export function FeaturedProjects() {
         Featured projects
       </SectionHeading>
       <ul className="grid gap-lg md:grid-cols-2">
-        {featuredProjects.map((project) => (
-          <li key={project.slug}>
+        {featuredProjects.map((project, i) => (
+          <li key={project.slug} data-reveal style={revealDelay(i)}>
             <ProjectCard project={project} />
           </li>
         ))}
