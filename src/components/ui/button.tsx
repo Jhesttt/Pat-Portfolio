@@ -13,8 +13,8 @@ type CommonProps = {
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-full font-label text-label font-bold " +
-  "transition-[background-color,color,box-shadow,scale] duration-150 ease-out " +
-  "motion-safe:active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100";
+  "transition-[background-color,border-color,color,box-shadow,scale] duration-150 ease-out " +
+  "motion-safe:active:scale-[0.96] disabled:pointer-events-none disabled:opacity-60";
 
 const sizes: Record<ButtonSize, string> = {
   // 48px and 44px tall: both clear the 44px touch-target guidance.
@@ -26,7 +26,9 @@ const variants: Record<ButtonVariant, string> = {
   primary:
     "bg-accent-rose text-on-accent shadow-soft hover:bg-accent-rose-strong hover:shadow-lift",
   secondary:
-    "bg-surface-white text-accent-rose border-2 border-border-strong hover:bg-surface-blush",
+    // Hover fills with rose, like the primary button, so it reads on any surface (white, petal footer, dark).
+    "bg-surface-white text-accent-rose border-2 border-border-strong " +
+    "hover:border-accent-rose hover:bg-accent-rose hover:text-on-accent",
   ghost: "text-ink hover:bg-surface-petal",
 };
 

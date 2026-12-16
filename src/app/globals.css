@@ -54,6 +54,37 @@
   --duration-base: 200ms;
   --duration-slow: 300ms;
   --animate-rise: rise-in var(--duration-slow) var(--ease-out) both;
+  /* Decorative loops stop after two cycles (4.8s), inside the 5 seconds WCAG 2.2.2 allows without a pause control. */
+  --animate-float: float 2.4s ease-in-out 2;
+  --animate-wave: wave 1.2s ease-in-out 0.6s 2;
+
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -6px;
+    }
+  }
+
+  @keyframes wave {
+    0%,
+    60%,
+    100% {
+      rotate: 0deg;
+    }
+    10%,
+    30% {
+      rotate: 14deg;
+    }
+    20% {
+      rotate: -8deg;
+    }
+    40% {
+      rotate: 10deg;
+    }
+  }
 
   @keyframes rise-in {
     from {
@@ -70,8 +101,9 @@
 /*
  * Dark mode. Every base colour points at its dark- twin from DESIGN.md, so components never name a dark colour.
  * `npm run contrast` fails if a base colour is missing from this list.
+ * The selector is not tied to <html>, so a dev preview panel can force dark with data-theme="dark".
  */
-html[data-theme="dark"] {
+[data-theme="dark"] {
   color-scheme: dark;
   --color-bg: var(--color-dark-bg);
   --color-surface-white: var(--color-dark-surface-white);
@@ -91,15 +123,11 @@ html[data-theme="dark"] {
   --color-primary: var(--color-dark-accent-rose);
 
   /*
-   * Dark surfaces get depth from a lighter fill and a hairline edge, not a dark halo.
-   * A black shadow on a near-black page only muddies the edges, so the drop shadow stays very faint.
+   * No drop shadows in dark mode (user feedback, 2026-12-17): a dark halo on a near-black page looks muddy.
+   * Raised surfaces get a lighter fill plus a hairline edge, which brightens on hover.
    */
-  --shadow-soft:
-    0 0 0 1px oklch(1 0 0 / 0.07),
-    0 10px 24px -16px oklch(0 0 0 / 0.5);
-  --shadow-lift:
-    0 0 0 1px oklch(1 0 0 / 0.14),
-    0 16px 32px -18px oklch(0 0 0 / 0.6);
+  --shadow-soft: 0 0 0 1px oklch(1 0 0 / 0.07);
+  --shadow-lift: 0 0 0 1px oklch(1 0 0 / 0.16);
 
   /* The image edge flips to white so it still reads against a dark surface. */
   --image-edge: oklch(1 0 0 / 0.1);
@@ -188,6 +216,83 @@ html[data-theme="dark"] {
     touch-action: manipulation;
     -webkit-tap-highlight-color: color-mix(in oklab, var(--color-accent-rose) 20%, transparent);
   }
+}
+
+/*
+ * Scroll reveal. Elements with data-reveal fade up 12px as they enter the viewport, staggered by --reveal-delay.
+ * Nothing is hidden until RevealObserver has run and marked what is already on screen, so content never
+ * disappears without JavaScript and never blinks out on load.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      translate var(--duration-slow) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  html[data-reveal="ready"] [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/*
+ * Mobile menu: a native <dialog> that slides in from the right.
+ * showModal() gives the focus trap, Escape to close and an inert page for free.
+ * The scrim is black at 40%, the one other colour outside the palette (like --image-edge), because an
+ * ink-based scrim would turn light in dark mode.
+ */
+@layer components {
+  .drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(20rem, 85vw);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-lift);
+    translate: 100% 0;
+    transition:
+      translate var(--duration-slow) var(--ease-out),
+      overlay var(--duration-slow) allow-discrete,
+      display var(--duration-slow) allow-discrete;
+  }
+
+  .drawer[open] {
+    translate: 0 0;
+  }
+
+  .drawer::backdrop {
+    background-color: oklch(0 0 0 / 0);
+    transition:
+      background-color var(--duration-slow) var(--ease-out),
+      overlay var(--duration-slow) allow-discrete,
+      display var(--duration-slow) allow-discrete;
+  }
+
+  .drawer[open]::backdrop {
+    background-color: oklch(0 0 0 / 0.4);
+  }
+
+  @starting-style {
+    .drawer[open] {
+      translate: 100% 0;
+    }
+
+    .drawer[open]::backdrop {
+      background-color: oklch(0 0 0 / 0);
+    }
+  }
+}
+
+html:has(.drawer[open]) {
+  overflow: hidden;
 }
 
 /* Backstop: nothing animates or transitions for people who ask for reduced motion. */
