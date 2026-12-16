@@ -299,7 +299,7 @@ A header toggle switches the whole palette. The first visit follows the system s
 - **Page and surfaces:** a deep plum-black page (`dark-bg`) with raised cards one step lighter. Petal and mist become dim rose and teal tints.
 - **Text:** `dark-ink` is a soft white and `dark-ink-soft` a muted lilac.
 - **Accents flip to light:** `dark-accent-rose` is a light pink, so the primary button becomes light pink with dark text (`dark-on-accent`) and links stay readable. The same token is the focus ring.
-- **Shadows:** pure black at low opacity, since an ink-tinted shadow is invisible on a dark page. The image edge becomes white at 10%.
+- **Shadows:** none (user feedback, 2026-12-17). A dark halo on a near-black page looks muddy, so raised surfaces get a lighter fill and a white hairline edge at 7%, which brightens to 16% on hover. The image edge becomes white at 10%.
 
 `npm run contrast` runs the same pairings against the dark twins and fails if a base token has no dark twin or no mapping.
 
@@ -340,8 +340,12 @@ Everything is round. Buttons and badges are pills (`full`). Cards use `lg` (24px
 Subtle and purposeful, 150–300ms, ease-out.
 
 - Hero: a fade and 12px rise on load.
+- Scroll reveal: project cards, skill cards and the contact card fade up 12px over 300ms as they enter the viewport, staggered 60ms apart (capped at 5 steps). Anything already on screen at load is never hidden, and nothing is hidden without JavaScript.
+- Float: the hero blobs and skill stickers bob 6px, 2.4s per cycle, twice. Decorative loops stop inside 5 seconds so they need no pause control (WCAG 2.2.2).
+- Wave: the 👋 in the hero greeting waves twice, 0.6s after load.
 - Cards: a 2px hover lift.
 - Buttons: a small press (scale to 0.96) on `:active`.
+- Mobile menu: the drawer slides in from the right over 300ms with a fading scrim.
 
 Under `prefers-reduced-motion: reduce`, all transitions and animations are removed and nothing moves. No scroll hijacking, no parallax, no 3D.
 
@@ -353,12 +357,14 @@ Warm, short and plain. One-sentence project summaries. Friendly microcopy in the
 
 ## Components
 
-- **Buttons** → `button-primary`, `button-primary-hover`, `button-secondary`, `button-ghost`. Pills, 48px tall, label text. Primary is white on rose. Secondary is white with rose text and a 2px `border-strong` outline. Ghost is text-only (ink on the page) for low-emphasis actions such as navigation, and turns petal on hover.
+- **Buttons** → `button-primary`, `button-primary-hover`, `button-secondary`, `button-ghost`. Pills, 48px tall, label text. Primary is white on rose. Secondary is white with rose text and a 2px `border-strong` outline, and fills rose with `on-accent` text on hover, like the primary button. Ghost is text-only (ink on the page) for low-emphasis actions such as navigation, and turns petal on hover.
 - **Cards** → `card-white`, `card-petal`, `card-mist`. 24px radius, soft shadow, 2px lift on hover when the card is a link. Blush and sky are not card tones.
 - **Blobs** → `blob-blush`, `blob-sky`. Decorative shapes only.
 - **Badges** → `badge-blush`, `badge-mist`, `badge-status`. Pill labels for tech tags and project status. Not interactive.
 - **Inputs** → `input`, `field-help`, `field-error`, `field-success`. White fill, 2px `border-strong` outline, a label above, help or error text below. Errors and success use an icon plus text.
 - **Links** → `link`. `accent-rose`, underlined, with the standard focus ring.
+- **Header and mobile menu.** Below 768px the four nav links move into a side drawer opened by a menu button. The drawer is a native modal `<dialog>` (focus trap, Escape, focus return) with a black 40% scrim. The scrim is the second colour outside the palette, after `--image-edge`, because an ink-based scrim would turn light in dark mode.
+- **Logo.** Three SVG candidates (blob monogram, heart monogram, code heart) are on `/styleguide`. `TODO:` Patricia picks one. The header uses a text "PA" monogram until then.
 - **Dark counterparts** → every `-dark` component mirrors its light twin with the `dark-` tokens.
 - **Fan art frame:** left out for now (2026-12-17). The component exists in the repo but no page renders it. If it returns, credit the artist next to the image with a link to the source.
 

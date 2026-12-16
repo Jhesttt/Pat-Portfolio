@@ -1,4 +1,5 @@
 import { ArrowRight, Check, Download, Send, X } from "lucide-react";
+import { logoOptions } from "@/components/brand/logo-marks";
 import { Badge } from "@/components/ui/badge";
 import { Blob } from "@/components/ui/blob";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -143,6 +144,7 @@ export default function StyleguidePage() {
         <nav aria-label="Styleguide sections" className="mt-lg">
           <ul className="flex flex-wrap gap-2">
             {[
+              ["logos", "Logo options"],
               ["colors", "Colors"],
               ["contrast", "Contrast"],
               ["type", "Type"],
@@ -166,6 +168,43 @@ export default function StyleguidePage() {
       </header>
 
       <div className="flex flex-col gap-4xl">
+        <section aria-labelledby="logos">
+          <SectionHeading
+            id="logos"
+            note="Three candidates for Patricia to pick from. Each row shows the mark with the name, then at 32px and 16px (favicon sizes), in light and dark."
+          >
+            Logo options
+          </SectionHeading>
+          <div className="grid gap-lg lg:grid-cols-3">
+            {logoOptions.map(({ key, name, Mark, note }) => (
+              <article key={key} aria-labelledby={`logo-${key}`} className="flex flex-col gap-md">
+                <div className="flex items-center gap-2">
+                  <Badge tone="status">Option {key}</Badge>
+                  <h3 id={`logo-${key}`} className="text-body-lg">{name}</h3>
+                </div>
+                {(["light", "dark"] as const).map((mode) => (
+                  <div
+                    key={mode}
+                    data-theme={mode === "dark" ? "dark" : undefined}
+                    className="flex flex-col gap-md rounded-lg bg-bg p-lg text-ink shadow-soft"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Mark className="size-14 shrink-0" />
+                      <span className="font-display text-h3 font-semibold">Patricia Arevalo</span>
+                    </div>
+                    <div className="flex items-end gap-md">
+                      <Mark className="size-8" />
+                      <Mark className="size-4" />
+                      <span className="text-body-sm text-ink-soft">{mode === "dark" ? "Dark" : "Page theme"}</span>
+                    </div>
+                  </div>
+                ))}
+                <p className="text-body-sm text-ink-soft">{note}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section aria-labelledby="colors">
           <SectionHeading id="colors" note="The four pastels are the client's colors. Everything else was computed to pass WCAG AA.">
             Colors
