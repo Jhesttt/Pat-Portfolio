@@ -299,7 +299,7 @@ A header toggle switches the whole palette. The first visit follows the system s
 - **Page and surfaces:** a deep plum-black page (`dark-bg`) with raised cards one step lighter. Petal and mist become dim rose and teal tints.
 - **Text:** `dark-ink` is a soft white and `dark-ink-soft` a muted lilac.
 - **Accents flip to light:** `dark-accent-rose` is a light pink, so the primary button becomes light pink with dark text (`dark-on-accent`) and links stay readable. The same token is the focus ring.
-- **Shadows:** none (user feedback, 2026-12-17). A dark halo on a near-black page looks muddy, so raised surfaces get a lighter fill and a white hairline edge at 7%, which brightens to 16% on hover. The image edge becomes white at 10%.
+- **Shadows:** none (user feedback, 2026-12-17). Raised surfaces stand out by their lighter fill alone. Only `shadow-lift` keeps a white hairline at 16%, so hovered cards and the menu drawer still get an edge. The image edge becomes white at 10%.
 
 `npm run contrast` runs the same pairings against the dark twins and fails if a base token has no dark twin or no mapping.
 
@@ -364,7 +364,7 @@ Warm, short and plain. One-sentence project summaries. Friendly microcopy in the
 - **Inputs** → `input`, `field-help`, `field-error`, `field-success`. White fill, 2px `border-strong` outline, a label above, help or error text below. Errors and success use an icon plus text.
 - **Links** → `link`. `accent-rose`, underlined, with the standard focus ring.
 - **Header and mobile menu.** Below 768px the four nav links move into a side drawer opened by a menu button. The drawer is a native modal `<dialog>` (focus trap, Escape, focus return) with a black 40% scrim. The scrim is the second colour outside the palette, after `--image-edge`, because an ink-based scrim would turn light in dark mode.
-- **Logo.** Three SVG candidates (blob monogram, heart monogram, code heart) are on `/styleguide`. `TODO:` Patricia picks one. The header uses a text "PA" monogram until then.
+- **Logo: code heart** (chosen by Patricia, 2026-12-17). A rose heart inside ink code brackets on a petal tile, drawn in SVG with token classes (`CodeHeart` in `src/components/brand/logo-marks.tsx`). It leads the header and is the favicon (`src/app/icon.svg` and `apple-icon.png`, which carry the petal, ink and rose hex values because asset files cannot read tokens). The other two candidates stay on `/styleguide` for reference.
 - **Dark counterparts** → every `-dark` component mirrors its light twin with the `dark-` tokens.
 - **Fan art frame:** left out for now (2026-12-17). The component exists in the repo but no page renders it. If it returns, credit the artist next to the image with a link to the source.
 

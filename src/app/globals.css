@@ -38,14 +38,6 @@
   --text-body-sm--line-height: 1.5;
   --text-label--line-height: 1.25;
 
-  /* Soft shadows tinted with ink, never pure black. */
-  --shadow-soft:
-    0 1px 2px color-mix(in oklab, var(--color-ink) 8%, transparent),
-    0 8px 24px -10px color-mix(in oklab, var(--color-ink) 20%, transparent);
-  --shadow-lift:
-    0 2px 4px color-mix(in oklab, var(--color-ink) 8%, transparent),
-    0 16px 32px -12px color-mix(in oklab, var(--color-ink) 28%, transparent);
-
   /* Edge drawn around images (see DESIGN.md, Elevation & Depth). */
   --image-edge: oklch(0 0 0 / 0.1);
 
@@ -99,6 +91,29 @@
 }
 
 /*
+ * Shadows. Kept out of @theme on purpose: Tailwind copies @theme shadow values into each utility at build time,
+ * so a dark-mode override of the variable would never reach `shadow-soft`. Plain variables plus @utility keep
+ * them live, and the dark block below can switch them off.
+ */
+:root {
+  /* Soft shadows tinted with ink, never pure black. */
+  --shadow-soft:
+    0 1px 2px color-mix(in oklab, var(--color-ink) 8%, transparent),
+    0 8px 24px -10px color-mix(in oklab, var(--color-ink) 20%, transparent);
+  --shadow-lift:
+    0 2px 4px color-mix(in oklab, var(--color-ink) 8%, transparent),
+    0 16px 32px -12px color-mix(in oklab, var(--color-ink) 28%, transparent);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+/*
  * Dark mode. Every base colour points at its dark- twin from DESIGN.md, so components never name a dark colour.
  * `npm run contrast` fails if a base colour is missing from this list.
  * The selector is not tied to <html>, so a dev preview panel can force dark with data-theme="dark".
@@ -123,10 +138,10 @@
   --color-primary: var(--color-dark-accent-rose);
 
   /*
-   * No drop shadows in dark mode (user feedback, 2026-12-17): a dark halo on a near-black page looks muddy.
-   * Raised surfaces get a lighter fill plus a hairline edge, which brightens on hover.
+   * No shadows in dark mode (user feedback, 2026-12-17). Raised surfaces stand out by their lighter fill alone.
+   * shadow-lift keeps a faint hairline so hovered cards and the menu drawer still get an edge.
    */
-  --shadow-soft: 0 0 0 1px oklch(1 0 0 / 0.07);
+  --shadow-soft: none;
   --shadow-lift: 0 0 0 1px oklch(1 0 0 / 0.16);
 
   /* The image edge flips to white so it still reads against a dark surface. */

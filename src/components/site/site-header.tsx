@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CodeHeart } from "@/components/brand/logo-marks";
 import { profile } from "@/content/profile";
 import { MobileNav } from "./mobile-nav";
 import { NavLinks } from "./nav-links";
@@ -12,13 +13,8 @@ export function SiteHeader() {
           href="/"
           className="mr-auto inline-flex min-h-11 items-center gap-2 rounded-full pr-2 font-display font-semibold text-ink"
         >
-          {/* Text monogram for now. TODO: swap in the logo once Patricia picks one (options on /styleguide). */}
-          <span
-            aria-hidden="true"
-            className="flex size-9 items-center justify-center rounded-full bg-surface-blush text-body-sm font-bold text-ink"
-          >
-            PA
-          </span>
+          {/* The code heart logo, chosen by Patricia on 2026-12-17. Decorative here: the link text is her name. */}
+          <CodeHeart className="size-9 shrink-0" />
           <span className="text-body-lg">{profile.name}</span>
         </Link>
         {/* Phones get the menu button and side drawer instead. */}
