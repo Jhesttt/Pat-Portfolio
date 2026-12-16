@@ -10,6 +10,7 @@ export const SURFACES = [
   "surface-petal",
   "surface-mist",
   "surface-sky",
+  "surface-lilac",
 ];
 
 /** Text colours. Body text needs 4.5:1. */

@@ -9,6 +9,7 @@ colors:
   surface-petal: "#FFE6E6"
   surface-mist: "#DAEAF1"
   surface-sky: "#C6DCE4"
+  surface-lilac: "#EDE5F7"
   ink: "#2E2536"
   ink-soft: "#5A4A63"
   primary: "{colors.accent-rose}"
@@ -25,6 +26,7 @@ colors:
   dark-surface-petal: "#35232E"
   dark-surface-mist: "#1F2F38"
   dark-surface-sky: "#2A4250"
+  dark-surface-lilac: "#30273F"
   dark-ink: "#F4EFF8"
   dark-ink-soft: "#C9BED3"
   dark-accent-rose: "#F4A3BC"
@@ -132,6 +134,11 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.lg}"
     padding: 24px
+  card-lilac:
+    backgroundColor: "{colors.surface-lilac}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: 24px
   badge-blush:
     backgroundColor: "{colors.surface-blush}"
     textColor: "{colors.ink}"
@@ -215,6 +222,11 @@ components:
     textColor: "{colors.dark-ink}"
     rounded: "{rounded.lg}"
     padding: 24px
+  card-lilac-dark:
+    backgroundColor: "{colors.dark-surface-lilac}"
+    textColor: "{colors.dark-ink}"
+    rounded: "{rounded.lg}"
+    padding: 24px
   badge-blush-dark:
     backgroundColor: "{colors.dark-surface-blush}"
     textColor: "{colors.dark-ink}"
@@ -279,6 +291,7 @@ A pale lavender-white page with four pastel surfaces and a deep plum ink. Pastel
 - **bg (#F6F3FA):** page background, a lavender-white tinted toward the plum ink so the pastels sit on it without a beige cast. It replaced the cream `#FFFAF8` on 2026-12-17, because cream is a common AI-template default.
 - **surface-white (#FFFFFF):** inputs and clean cards. Added for form fields.
 - **surface-petal (#FFE6E6) and surface-mist (#DAEAF1):** the card and section tints. These are the light siblings of blush and sky.
+- **surface-lilac (#EDE5F7):** a third card tint, added 2026-12-17 so a row of tinted cards can hold white icon circles without any card matching them. It sits between the plum ink and the lavender page.
 - **surface-blush (#F2D1D1) and surface-sky (#C6DCE4):** the client's colours. They read too dark as card backgrounds (user feedback, 2026-12-17), so they are for small surfaces only: badges, blobs and the text selection.
 - **ink (#2E2536):** headings and body text. At least 10.29:1 on every surface.
 - **ink-soft (#5A4A63):** secondary text and captions. At least 5.69:1 on every surface.
@@ -360,7 +373,7 @@ Warm, short and plain. One-sentence project summaries. Friendly microcopy in the
 ## Components
 
 - **Buttons** → `button-primary`, `button-primary-hover`, `button-secondary`, `button-ghost`. Pills, 48px tall, label text. Primary is white on rose. Secondary is white with rose text and a 2px `border-strong` outline, and fills rose with `on-accent` text on hover, like the primary button. Ghost is text-only (ink on the page) for low-emphasis actions such as navigation, and turns petal on hover.
-- **Cards** → `card-white`, `card-petal`, `card-mist`. 24px radius, soft shadow, 2px lift on hover when the card is a link. Blush and sky are not card tones.
+- **Cards** → `card-white`, `card-petal`, `card-mist`, `card-lilac`. 24px radius, soft shadow, 2px lift on hover when the card is a link. Blush and sky are not card tones.
 - **Blobs** → `blob-blush`, `blob-sky`. Decorative shapes only.
 - **Badges** → `badge-blush`, `badge-mist`, `badge-status`. Pill labels for tech tags and project status. Not interactive.
 - **Inputs** → `input`, `field-help`, `field-error`, `field-success`. White fill, 2px `border-strong` outline, a label above, help or error text below. Errors and success use an icon plus text.

@@ -11,14 +11,8 @@ const icons: Record<Hobby["icon"], LucideIcon> = {
   film: Film,
 };
 
-const tones: CardTone[] = ["petal", "mist", "white", "petal"];
-
-// The icon circle needs a different fill from its tile, or it disappears: petal on white tiles, white on the rest.
-const iconFill: Record<CardTone, string> = {
-  white: "bg-surface-petal",
-  petal: "bg-surface-white",
-  mist: "bg-surface-white",
-};
+// Every tile is tinted, never white, so the white icon circle stands out on all four.
+const tones: CardTone[] = ["petal", "mist", "lilac", "petal"];
 
 // Tiles lean alternate ways on hover, like stickers on a desk.
 const tilt = ["motion-safe:hover:rotate-[-1.5deg]", "motion-safe:hover:rotate-[1.5deg]"];
@@ -45,7 +39,7 @@ export function HobbiesSection() {
               >
                 <span
                   aria-hidden="true"
-                  className={`flex size-12 items-center justify-center rounded-full text-accent-rose ${iconFill[tone]}`}
+                  className="flex size-12 items-center justify-center rounded-full bg-surface-white text-accent-rose"
                 >
                   <Icon size={24} strokeWidth={2} className="motion-safe:group-hover:animate-wiggle" />
                 </span>

@@ -15,6 +15,7 @@ const bgClass: Record<string, string> = {
   "surface-petal": "bg-surface-petal",
   "surface-mist": "bg-surface-mist",
   "surface-sky": "bg-surface-sky",
+  "surface-lilac": "bg-surface-lilac",
   ink: "bg-ink",
   "ink-soft": "bg-ink-soft",
   "accent-rose": "bg-accent-rose",
@@ -27,19 +28,19 @@ const bgClass: Record<string, string> = {
 };
 
 const swatchGroups: { title: string; note: string; tokens: string[] }[] = [
-  { title: "Page and surfaces", note: "Backgrounds only. Never text, icons or a lone border.", tokens: ["bg", "surface-white", "surface-blush", "surface-petal", "surface-mist", "surface-sky"] },
+  { title: "Page and surfaces", note: "Backgrounds only. Never text, icons or a lone border.", tokens: ["bg", "surface-white", "surface-blush", "surface-petal", "surface-mist", "surface-sky", "surface-lilac"] },
   { title: "Text and accents", note: "Ink for text, rose and blue for actions and links.", tokens: ["ink", "ink-soft", "accent-rose", "accent-rose-strong", "accent-blue", "border-strong", "on-accent"] },
   { title: "Feedback", note: "Always with an icon and words.", tokens: ["danger", "success"] },
 ];
 
 // Dark twins. Swatches use the hex from DESIGN.md directly, since the theme toggle remaps the base variables.
 const darkTokens = [
-  "dark-bg", "dark-surface-white", "dark-surface-blush", "dark-surface-petal", "dark-surface-mist", "dark-surface-sky",
+  "dark-bg", "dark-surface-white", "dark-surface-blush", "dark-surface-petal", "dark-surface-mist", "dark-surface-sky", "dark-surface-lilac",
   "dark-ink", "dark-ink-soft", "dark-accent-rose", "dark-accent-rose-strong", "dark-accent-blue", "dark-border-strong",
   "dark-on-accent", "dark-danger", "dark-success",
 ];
 
-const cardTones: CardTone[] = ["white", "petal", "mist"];
+const cardTones: CardTone[] = ["white", "petal", "mist", "lilac"];
 
 function SectionHeading({ id, children, note }: { id: string; children: string; note?: string }) {
   return (
