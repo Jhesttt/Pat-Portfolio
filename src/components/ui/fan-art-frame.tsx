@@ -16,7 +16,7 @@ type FanArtFrameProps = {
 
 /**
  * Layout for the About page's hobbies art: a rounded frame with the image and a visible credit.
- * Replaces v1's official character cut-out. Image and credit are placeholders until chosen.
+ * UNUSED for now: the fan art section is left out (decision 2026-12-17). Kept for if Patricia wants it later.
  */
 export function FanArtFrame({
   src,

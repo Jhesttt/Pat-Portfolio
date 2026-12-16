@@ -11,7 +11,7 @@ Next.js (App Router), TypeScript and Tailwind CSS. Visual identity lives in [`DE
 | `npm run start` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript, no emit |
-| `npm run contrast` | WCAG AA check of every colour pairing, plus a drift check of the generated theme |
+| `npm run contrast` | WCAG AA check of every colour pairing in light and dark, plus drift checks for the generated theme and the dark mapping |
 | `npm run design:lint` | Lint `DESIGN.md` (Google design.md CLI, run through `npx`) |
 | `npm run design:tokens` | Regenerate `src/styles/tokens.css` from `DESIGN.md` |
 | `npm run check` | Lint, typecheck, contrast and build in one go |

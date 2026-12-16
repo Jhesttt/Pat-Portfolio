@@ -1,7 +1,6 @@
-import type { CardTone } from "./card";
+export type BlobTone = "blush" | "petal" | "mist" | "sky";
 
-const tones: Record<CardTone, string> = {
-  white: "bg-surface-white",
+const tones: Record<BlobTone, string> = {
   blush: "bg-surface-blush",
   petal: "bg-surface-petal",
   mist: "bg-surface-mist",
@@ -13,7 +12,7 @@ export function Blob({
   tone = "blush",
   className = "",
 }: {
-  tone?: CardTone;
+  tone?: BlobTone;
   className?: string;
 }) {
   return (

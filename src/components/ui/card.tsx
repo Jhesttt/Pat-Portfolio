@@ -1,13 +1,12 @@
 import type { ElementType, HTMLAttributes } from "react";
 
-export type CardTone = "white" | "blush" | "petal" | "mist" | "sky";
+/** Blush and sky are too dark for card backgrounds (decision 2026-12-17). They stay available for blobs and badges. */
+export type CardTone = "white" | "petal" | "mist";
 
 const tones: Record<CardTone, string> = {
   white: "bg-surface-white",
-  blush: "bg-surface-blush",
   petal: "bg-surface-petal",
   mist: "bg-surface-mist",
-  sky: "bg-surface-sky",
 };
 
 type CardProps = HTMLAttributes<HTMLElement> & {

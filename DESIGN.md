@@ -3,7 +3,7 @@ version: alpha
 name: Patricia Arevalo Portfolio
 description: A soft, cute, hireable portfolio for a junior web developer. Rounded shapes and friendly microcopy on a clear, scannable structure.
 colors:
-  bg: "#FFFAF8"
+  bg: "#F6F3FA"
   surface-white: "#FFFFFF"
   surface-blush: "#F2D1D1"
   surface-petal: "#FFE6E6"
@@ -19,6 +19,21 @@ colors:
   on-accent: "#FFFFFF"
   danger: "#A61B1B"
   success: "#1E6B45"
+  dark-bg: "#1A1620"
+  dark-surface-white: "#262030"
+  dark-surface-blush: "#4A2A38"
+  dark-surface-petal: "#35232E"
+  dark-surface-mist: "#1F2F38"
+  dark-surface-sky: "#2A4250"
+  dark-ink: "#F4EFF8"
+  dark-ink-soft: "#C9BED3"
+  dark-accent-rose: "#F4A3BC"
+  dark-accent-rose-strong: "#FFC0D2"
+  dark-accent-blue: "#8FCBE0"
+  dark-border-strong: "#9B8CAE"
+  dark-on-accent: "#2B1220"
+  dark-danger: "#FF9E9E"
+  dark-success: "#80D9A8"
 typography:
   display:
     fontFamily: Fredoka
@@ -107,11 +122,6 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.lg}"
     padding: 24px
-  card-blush:
-    backgroundColor: "{colors.surface-blush}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: 24px
   card-petal:
     backgroundColor: "{colors.surface-petal}"
     textColor: "{colors.ink}"
@@ -119,11 +129,6 @@ components:
     padding: 24px
   card-mist:
     backgroundColor: "{colors.surface-mist}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: 24px
-  card-sky:
-    backgroundColor: "{colors.surface-sky}"
     textColor: "{colors.ink}"
     rounded: "{rounded.lg}"
     padding: 24px
@@ -178,6 +183,87 @@ components:
     backgroundColor: "{colors.bg}"
     textColor: "{colors.accent-rose}"
     typography: "{typography.body-md}"
+  blob-blush:
+    backgroundColor: "{colors.surface-blush}"
+  blob-sky:
+    backgroundColor: "{colors.surface-sky}"
+  page-dark:
+    backgroundColor: "{colors.dark-bg}"
+    textColor: "{colors.dark-ink}"
+  button-primary-dark:
+    backgroundColor: "{colors.dark-accent-rose}"
+    textColor: "{colors.dark-on-accent}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    height: 48px
+    padding: 12px
+  button-primary-hover-dark:
+    backgroundColor: "{colors.dark-accent-rose-strong}"
+    textColor: "{colors.dark-on-accent}"
+  card-white-dark:
+    backgroundColor: "{colors.dark-surface-white}"
+    textColor: "{colors.dark-ink}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+  card-petal-dark:
+    backgroundColor: "{colors.dark-surface-petal}"
+    textColor: "{colors.dark-ink}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+  card-mist-dark:
+    backgroundColor: "{colors.dark-surface-mist}"
+    textColor: "{colors.dark-ink}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+  badge-blush-dark:
+    backgroundColor: "{colors.dark-surface-blush}"
+    textColor: "{colors.dark-ink}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.full}"
+    padding: 4px
+  badge-tech-dark:
+    backgroundColor: "{colors.dark-surface-mist}"
+    textColor: "{colors.dark-accent-blue}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.full}"
+    padding: 4px
+  badge-status-dark:
+    backgroundColor: "{colors.dark-surface-petal}"
+    textColor: "{colors.dark-accent-rose}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.full}"
+    padding: 4px
+  blob-blush-dark:
+    backgroundColor: "{colors.dark-surface-blush}"
+  blob-sky-dark:
+    backgroundColor: "{colors.dark-surface-sky}"
+  input-dark:
+    backgroundColor: "{colors.dark-surface-white}"
+    textColor: "{colors.dark-ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    height: 48px
+    padding: 12px
+  field-help-dark:
+    backgroundColor: "{colors.dark-bg}"
+    textColor: "{colors.dark-ink-soft}"
+    typography: "{typography.body-sm}"
+  field-error-dark:
+    backgroundColor: "{colors.dark-bg}"
+    textColor: "{colors.dark-danger}"
+    typography: "{typography.body-sm}"
+  field-success-dark:
+    backgroundColor: "{colors.dark-bg}"
+    textColor: "{colors.dark-success}"
+    typography: "{typography.body-sm}"
+  link-dark:
+    backgroundColor: "{colors.dark-bg}"
+    textColor: "{colors.dark-accent-rose}"
+    typography: "{typography.body-md}"
+  link-secondary-dark:
+    backgroundColor: "{colors.dark-bg}"
+    textColor: "{colors.dark-accent-blue}"
+    typography: "{typography.body-md}"
 ---
 
 ## Overview
@@ -188,22 +274,34 @@ Content is honest. Thesis and practice projects are labelled as such, and nothin
 
 ## Colors
 
-A cream page with four pastel surfaces and a deep plum ink. Pastels are **surfaces only**: they never carry text, icons or the only border on an interactive element.
+A pale lavender-white page with four pastel surfaces and a deep plum ink. Pastels are **surfaces only**: they never carry text, icons or the only border on an interactive element. Each colour below has a dark counterpart (see Dark mode).
 
-- **bg (#FFFAF8):** page background (cream). `TODO:` confirm cream vs white.
+- **bg (#F6F3FA):** page background, a lavender-white tinted toward the plum ink so the pastels sit on it without a beige cast. It replaced the cream `#FFFAF8` on 2026-12-17, because cream is a common AI-template default.
 - **surface-white (#FFFFFF):** inputs and clean cards. Added for form fields.
-- **surface-blush (#F2D1D1), surface-petal (#FFE6E6), surface-mist (#DAEAF1), surface-sky (#C6DCE4):** cards and section backgrounds. The client's colours.
+- **surface-petal (#FFE6E6) and surface-mist (#DAEAF1):** the card and section tints. These are the light siblings of blush and sky.
+- **surface-blush (#F2D1D1) and surface-sky (#C6DCE4):** the client's colours. They read too dark as card backgrounds (user feedback, 2026-12-17), so they are for small surfaces only: badges, blobs and the text selection.
 - **ink (#2E2536):** headings and body text. At least 10.29:1 on every surface.
 - **ink-soft (#5A4A63):** secondary text and captions. At least 5.69:1 on every surface.
 - **primary:** an alias of `accent-rose` for tools that expect a `primary` key. In components, prefer `accent-rose`.
 - **accent-rose (#9A3556):** primary buttons (white text, 6.96:1), links and the focus ring. At least 4.89:1 on every surface.
 - **accent-rose-strong (#7E2745):** hover and pressed state for rose controls. Added in Phase 1.
-- **accent-blue (#2B6479):** secondary accent, tags and links. At least 4.61:1 on every surface. This is tight on blush and sky, so prefer it on cream, petal, mist and white.
+- **accent-blue (#2B6479):** secondary accent, tags and links. At least 4.61:1 on every surface. This is tight on blush and sky, so prefer it on the page, petal, mist and white.
 - **border-strong (#7E6C86):** input outlines and borders on controls. At least 3.37:1 on every surface.
 - **on-accent (#FFFFFF):** text on rose.
 - **danger (#A61B1B), success (#1E6B45):** form feedback text. Added in Phase 1 for the contact form's states. At least 5.28:1 and 4.55:1 on every surface. Never rely on colour alone: always pair with an icon and words.
 
-Run `npm run contrast` to re-verify every pairing. Do not use any hex value outside this file and its generated theme.
+Run `npm run contrast` to re-verify every pairing, in both light and dark. Do not use any hex value outside this file and its generated theme.
+
+### Dark mode
+
+A header toggle switches the whole palette. The first visit follows the system setting, and the choice is saved in `localStorage`. Every colour above has a `dark-` twin in the front matter (`dark-bg`, `dark-ink`, `dark-accent-rose` and so on). `globals.css` maps each base token to its twin under `html[data-theme="dark"]`, so components never name a dark colour.
+
+- **Page and surfaces:** a deep plum-black page (`dark-bg`) with raised cards one step lighter. Petal and mist become dim rose and teal tints.
+- **Text:** `dark-ink` is a soft white and `dark-ink-soft` a muted lilac.
+- **Accents flip to light:** `dark-accent-rose` is a light pink, so the primary button becomes light pink with dark text (`dark-on-accent`) and links stay readable. The same token is the focus ring.
+- **Shadows:** pure black at low opacity, since an ink-tinted shadow is invisible on a dark page. The image edge becomes white at 10%.
+
+`npm run contrast` runs the same pairings against the dark twins and fails if a base token has no dark twin or no mapping.
 
 ## Typography
 
@@ -212,7 +310,7 @@ Two families, both from Google Fonts through `next/font`.
 - **Display: Fredoka.** A rounded, friendly face for headings and the hero. Carried over from v1.
 - **Body: Nunito Sans.** Highly readable at small sizes, with soft terminals that match the rounded shapes.
 
-`TODO:` confirm the pairing at the Phase 1 checkpoint. The styleguide renders three pairings (Fredoka + Nunito Sans, Baloo 2 + DM Sans, Quicksand + Lexend) and the build uses the first one.
+The pairing was confirmed on 2026-12-17.
 
 Body text is at least 16px with a line height of about 1.6. `body-sm` (14px) is for captions and badges only. Below 640px the display and h1 sizes step down (display to 2.5rem, h1 to 2.25rem, h2 to 1.75rem) so headings never overflow a 360px screen.
 
@@ -226,7 +324,7 @@ Minimum hit area is 44px. Buttons and inputs are 48px tall.
 
 Depth is soft and shallow. Shadows are tinted with `ink` at low opacity, never pure black.
 
-- **Rest:** a faint, wide shadow that separates cards from the cream page.
+- **Rest:** a faint, wide shadow that separates cards from the page.
 - **Lift:** on hover, cards rise 2px with a slightly larger shadow.
 
 Images get a 1px edge in pure black at 10% opacity (`--image-edge`). It is deliberately untinted, because a tinted edge picks up the surface colour and looks like dirt. This is the one colour that lives outside the palette tokens.
@@ -253,16 +351,16 @@ The focus ring is 2px solid `accent-rose` with a 2px offset, on every interactiv
 
 Warm, short and plain. One-sentence project summaries. Friendly microcopy in the empty, success and error states, for example "Message sent. Thank you!" and "Oops, this page wandered off." Skip hype and invented numbers. Say what Patricia actually built and what her role was.
 
-Fan art is always credited next to the image, with the artist's name and a link to the source.
-
 ## Components
 
 - **Buttons** → `button-primary`, `button-primary-hover`, `button-secondary`, `button-ghost`. Pills, 48px tall, label text. Primary is white on rose. Secondary is white with rose text and a 2px `border-strong` outline. Ghost is text-only (ink on the page) for low-emphasis actions such as navigation, and turns petal on hover.
-- **Cards** → `card-white`, `card-blush`, `card-petal`, `card-mist`, `card-sky`. 24px radius, soft shadow, 2px lift on hover when the card is a link.
+- **Cards** → `card-white`, `card-petal`, `card-mist`. 24px radius, soft shadow, 2px lift on hover when the card is a link. Blush and sky are not card tones.
+- **Blobs** → `blob-blush`, `blob-sky`. Decorative shapes only.
 - **Badges** → `badge-blush`, `badge-mist`, `badge-status`. Pill labels for tech tags and project status. Not interactive.
 - **Inputs** → `input`, `field-help`, `field-error`, `field-success`. White fill, 2px `border-strong` outline, a label above, help or error text below. Errors and success use an icon plus text.
 - **Links** → `link`. `accent-rose`, underlined, with the standard focus ring.
-- **Fan art frame** (layout only). A rounded figure with the image, alt text, and a caption crediting the artist with a source link. Image and credit are placeholders until chosen.
+- **Dark counterparts** → every `-dark` component mirrors its light twin with the `dark-` tokens.
+- **Fan art frame:** left out for now (2026-12-17). The component exists in the repo but no page renders it. If it returns, credit the artist next to the image with a link to the source.
 
 ## Do's and Don'ts
 
@@ -272,4 +370,5 @@ Fan art is always credited next to the image, with the artist's name and a link 
 - Don't set text, icons or a lone border in a pastel colour.
 - Don't use `accent-blue` text on blush or sky for small text unless it is bold or large. It only just passes there.
 - Don't animate layout properties, and don't add motion that ignores `prefers-reduced-motion`.
-- Don't add a phone number or a plain-text email address anywhere.
+- Don't add a phone number or a plain-text email address to any page. The CV PDF may carry both.
+- Don't use blush or sky as a card background.

@@ -91,36 +91,46 @@ export function contrastRatio(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
+/** Base tokens that have a `dark-` twin. Every colour in DESIGN.md except the `primary` alias and the twins themselves. */
+export function baseColorNames(colors) {
+  return Object.keys(colors).filter((name) => !name.startsWith("dark-"));
+}
+
 /**
  * Every pairing the design relies on, with its required minimum.
+ * In dark mode each token name is looked up as its `dark-` twin, but rows keep the base names
+ * so the styleguide can render both modes with the same code.
  * @param {Record<string, string>} colors
+ * @param {"light" | "dark"} [mode]
  */
-export function buildChecks(colors) {
+export function buildChecks(colors, mode = "light") {
   const rows = [];
   for (const fg of TEXT_TOKENS) {
     for (const bg of SURFACES) {
-      rows.push(row(colors, fg, bg, AA_TEXT, "text"));
+      rows.push(row(colors, mode, fg, bg, AA_TEXT, "text"));
     }
   }
   for (const fg of UI_TOKENS) {
     for (const bg of SURFACES) {
-      rows.push(row(colors, fg, bg, AA_UI, "ui"));
+      rows.push(row(colors, mode, fg, bg, AA_UI, "ui"));
     }
   }
   for (const [fg, bg] of CONTROL_PAIRS) {
-    rows.push(row(colors, fg, bg, AA_TEXT, "control"));
+    rows.push(row(colors, mode, fg, bg, AA_TEXT, "control"));
   }
   return rows;
 }
 
 /**
  * @param {Record<string, string>} colors
+ * @param {"light" | "dark"} mode
  * @param {string} fg
  * @param {string} bg
  * @param {number} min
  * @param {"text" | "ui" | "control"} kind
  */
-function row(colors, fg, bg, min, kind) {
-  const ratio = contrastRatio(colors[fg], colors[bg]);
-  return { fg, bg, ratio, min, kind, pass: ratio >= min };
+function row(colors, mode, fg, bg, min, kind) {
+  const key = (name) => (mode === "dark" ? `dark-${name}` : name);
+  const ratio = contrastRatio(colors[key(fg)], colors[key(bg)]);
+  return { fg, bg, ratio, min, kind, mode, pass: ratio >= min };
 }

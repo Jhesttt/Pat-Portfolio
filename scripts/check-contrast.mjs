@@ -1,6 +1,7 @@
 // `npm run contrast`: verifies every colour pairing in DESIGN.md meets WCAG AA,
 // and that the generated Tailwind theme has not drifted from DESIGN.md.
-import { buildChecks, readDesignColors, readThemeColors } from "../src/lib/design-tokens.mjs";
+import { readFileSync } from "node:fs";
+import { baseColorNames, buildChecks, readDesignColors, readThemeColors } from "../src/lib/design-tokens.mjs";
 
 const design = readDesignColors("DESIGN.md");
 const theme = readThemeColors("src/styles/tokens.css");
@@ -15,12 +16,29 @@ for (const name of Object.keys(theme)) {
   if (!(name in design)) problems.push(`Drift: --color-${name} exists in tokens.css but not in DESIGN.md.`);
 }
 
-const checks = buildChecks(design);
+// Every base colour needs a dark twin, and globals.css must map one to the other.
+const globals = readFileSync("src/app/globals.css", "utf8");
+for (const name of baseColorNames(design)) {
+  if (name === "primary") continue;
+  if (!(`dark-${name}` in design)) {
+    problems.push(`Dark mode: ${name} has no dark-${name} twin in DESIGN.md.`);
+  }
+  if (!new RegExp(`--color-${name}:\\s*var\\(--color-dark-${name}\\)`).test(globals)) {
+    problems.push(`Dark mode: globals.css does not map --color-${name} to --color-dark-${name}.`);
+  }
+}
+for (const name of Object.keys(design)) {
+  if (name.startsWith("dark-") && !(name.slice(5) in design)) {
+    problems.push(`Dark mode: ${name} has no light base colour.`);
+  }
+}
+
+const checks = [...buildChecks(design, "light"), ...buildChecks(design, "dark")];
 let lowest = Infinity;
 for (const c of checks) {
   lowest = Math.min(lowest, c.ratio);
   if (!c.pass) {
-    problems.push(`FAIL ${c.kind}: ${c.fg} on ${c.bg} is ${c.ratio.toFixed(2)}:1 (needs ${c.min}:1).`);
+    problems.push(`FAIL ${c.mode} ${c.kind}: ${c.fg} on ${c.bg} is ${c.ratio.toFixed(2)}:1 (needs ${c.min}:1).`);
   }
 }
 

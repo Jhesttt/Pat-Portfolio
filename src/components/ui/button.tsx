@@ -73,6 +73,7 @@ export function ButtonLink({
     return (
       <a href={href} className={classes} target="_blank" rel="noopener noreferrer" {...props}>
         {content}
+        <span className="sr-only"> (opens in a new tab)</span>
       </a>
     );
   }

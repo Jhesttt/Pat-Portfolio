@@ -1,5 +1,5 @@
 @theme {
-  --color-bg: #fffaf8;
+  --color-bg: #f6f3fa;
   --color-surface-white: #ffffff;
   --color-surface-blush: #f2d1d1;
   --color-surface-petal: #ffe6e6;
@@ -14,6 +14,21 @@
   --color-on-accent: #ffffff;
   --color-danger: #a61b1b;
   --color-success: #1e6b45;
+  --color-dark-bg: #1a1620;
+  --color-dark-surface-white: #262030;
+  --color-dark-surface-blush: #4a2a38;
+  --color-dark-surface-petal: #35232e;
+  --color-dark-surface-mist: #1f2f38;
+  --color-dark-surface-sky: #2a4250;
+  --color-dark-ink: #f4eff8;
+  --color-dark-ink-soft: #c9bed3;
+  --color-dark-accent-rose: #f4a3bc;
+  --color-dark-accent-rose-strong: #ffc0d2;
+  --color-dark-accent-blue: #8fcbe0;
+  --color-dark-border-strong: #9b8cae;
+  --color-dark-on-accent: #2b1220;
+  --color-dark-danger: #ff9e9e;
+  --color-dark-success: #80d9a8;
   --color-primary: #9a3556;
   --font-display: "Fredoka";
   --font-h1: "Fredoka";

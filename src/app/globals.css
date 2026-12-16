@@ -2,11 +2,18 @@
 /* Generated from DESIGN.md by `npm run design:tokens`. Do not edit by hand. */
 @import "../styles/tokens.css";
 
+/* `dark:` utilities follow the header toggle (html[data-theme="dark"]), not only the system setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /*
  * Theme extras. The DESIGN.md exporter covers colours, sizes, weights, radii and spacing.
  * It does not cover line heights, the real next/font stacks, shadows or motion.
  * Keep the values below in step with DESIGN.md (Typography, Elevation, Motion).
  * Colours are always read from the token variables, never written as hex.
+ *
+ * Gotcha: the spacing tokens are named xs to 4xl, which collide with Tailwind's size names. `max-w-xl`, `max-w-md`
+ * and friends resolve to 32px and 16px, not 36rem and 28rem. Use arbitrary values such as `max-w-[36rem]`.
+ * (`max-w-6xl` is safe: there is no 6xl spacing token.)
  */
 @theme {
   /* Font stacks. The two --font-* variables are set by next/font in layout.tsx. */
@@ -58,6 +65,41 @@
       transform: none;
     }
   }
+}
+
+/*
+ * Dark mode. Every base colour points at its dark- twin from DESIGN.md, so components never name a dark colour.
+ * `npm run contrast` fails if a base colour is missing from this list.
+ */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: var(--color-dark-bg);
+  --color-surface-white: var(--color-dark-surface-white);
+  --color-surface-blush: var(--color-dark-surface-blush);
+  --color-surface-petal: var(--color-dark-surface-petal);
+  --color-surface-mist: var(--color-dark-surface-mist);
+  --color-surface-sky: var(--color-dark-surface-sky);
+  --color-ink: var(--color-dark-ink);
+  --color-ink-soft: var(--color-dark-ink-soft);
+  --color-accent-rose: var(--color-dark-accent-rose);
+  --color-accent-rose-strong: var(--color-dark-accent-rose-strong);
+  --color-accent-blue: var(--color-dark-accent-blue);
+  --color-border-strong: var(--color-dark-border-strong);
+  --color-on-accent: var(--color-dark-on-accent);
+  --color-danger: var(--color-dark-danger);
+  --color-success: var(--color-dark-success);
+  --color-primary: var(--color-dark-accent-rose);
+
+  /* An ink-tinted shadow disappears on a dark page, so shadows go to black. */
+  --shadow-soft:
+    0 1px 2px oklch(0 0 0 / 0.4),
+    0 8px 24px -10px oklch(0 0 0 / 0.55);
+  --shadow-lift:
+    0 2px 4px oklch(0 0 0 / 0.4),
+    0 16px 32px -12px oklch(0 0 0 / 0.65);
+
+  /* The image edge flips to white so it still reads against a dark surface. */
+  --image-edge: oklch(1 0 0 / 0.1);
 }
 
 /* Below 640px the large headings step down so they never overflow a 360px screen. */

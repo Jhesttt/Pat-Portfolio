@@ -3,7 +3,6 @@ import { Badge } from "@/components/ui/badge";
 import { Blob } from "@/components/ui/blob";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card, type CardTone } from "@/components/ui/card";
-import { FanArtFrame } from "@/components/ui/fan-art-frame";
 import { TextAreaField, TextField } from "@/components/ui/field";
 import { SURFACES, buildChecks, readDesignColors } from "@/lib/design-tokens.mjs";
 
@@ -26,57 +25,20 @@ const bgClass: Record<string, string> = {
   success: "bg-success",
 };
 
-const textClass: Record<string, string> = {
-  ink: "text-ink",
-  "ink-soft": "text-ink-soft",
-  "accent-rose": "text-accent-rose",
-  "accent-blue": "text-accent-blue",
-  "border-strong": "text-border-strong",
-  danger: "text-danger",
-  success: "text-success",
-  "on-accent": "text-on-accent",
-};
-
 const swatchGroups: { title: string; note: string; tokens: string[] }[] = [
   { title: "Page and surfaces", note: "Backgrounds only. Never text, icons or a lone border.", tokens: ["bg", "surface-white", "surface-blush", "surface-petal", "surface-mist", "surface-sky"] },
   { title: "Text and accents", note: "Ink for text, rose and blue for actions and links.", tokens: ["ink", "ink-soft", "accent-rose", "accent-rose-strong", "accent-blue", "border-strong", "on-accent"] },
   { title: "Feedback", note: "Always with an icon and words.", tokens: ["danger", "success"] },
 ];
 
-const cardTones: CardTone[] = ["white", "blush", "petal", "mist", "sky"];
+// Dark twins. Swatches use the hex from DESIGN.md directly, since the theme toggle remaps the base variables.
+const darkTokens = [
+  "dark-bg", "dark-surface-white", "dark-surface-blush", "dark-surface-petal", "dark-surface-mist", "dark-surface-sky",
+  "dark-ink", "dark-ink-soft", "dark-accent-rose", "dark-accent-rose-strong", "dark-accent-blue", "dark-border-strong",
+  "dark-on-accent", "dark-danger", "dark-success",
+];
 
-const pairings = [
-  {
-    key: "A",
-    name: "Fredoka + Nunito Sans",
-    recommended: true,
-    why: "Fredoka is already Patricia's v1 look. Nunito Sans stays easy to read at small sizes.",
-    display: "font-display",
-    body: "font-body",
-    displayStyle: undefined,
-    bodyStyle: undefined,
-  },
-  {
-    key: "B",
-    name: "Baloo 2 + DM Sans",
-    recommended: false,
-    why: "Chunkier and bouncier headings, with a crisper, more modern body.",
-    display: "",
-    body: "",
-    displayStyle: { fontFamily: "var(--font-baloo-2), system-ui, sans-serif" },
-    bodyStyle: { fontFamily: "var(--font-dm-sans), system-ui, sans-serif" },
-  },
-  {
-    key: "C",
-    name: "Quicksand + Lexend",
-    recommended: false,
-    why: "The softest headings, with a body face designed to be easy on the eyes.",
-    display: "",
-    body: "",
-    displayStyle: { fontFamily: "var(--font-quicksand), system-ui, sans-serif" },
-    bodyStyle: { fontFamily: "var(--font-lexend), system-ui, sans-serif" },
-  },
-] as const;
+const cardTones: CardTone[] = ["white", "petal", "mist"];
 
 function SectionHeading({ id, children, note }: { id: string; children: string; note?: string }) {
   return (
@@ -87,10 +49,85 @@ function SectionHeading({ id, children, note }: { id: string; children: string; 
   );
 }
 
+/** Cells use the hex values read from DESIGN.md, so each table shows its own mode whatever theme the page is in. */
+function ContrastTable({ colors, mode }: { colors: Record<string, string>; mode: "light" | "dark" }) {
+  const checks = buildChecks(colors, mode);
+  const prefix = mode === "dark" ? "dark-" : "";
+  const textRows = ["ink", "ink-soft", "accent-rose", "accent-blue", "danger", "success", "border-strong"];
+  const cell = (fg: string, bg: string) => ({
+    backgroundColor: colors[`${prefix}${bg}`],
+    color: colors[`${prefix}${fg === "border-strong" ? "ink" : fg}`],
+  });
+  // `relative` keeps the table's sr-only spans inside this scroll box, so they can't widen the page.
+  return (
+    <div className="relative overflow-x-auto rounded-lg shadow-soft">
+      <table className="w-full min-w-[44rem] border-collapse bg-surface-white text-body-sm">
+        <caption className="p-3 text-left font-bold">
+          {mode === "dark" ? "Dark mode" : "Light mode"}
+          <span className="sr-only">: contrast ratio of each color on each surface</span>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" className="p-3 text-left">Color</th>
+            {SURFACES.map((s) => (
+              <th key={s} scope="col" className="p-3 text-left font-semibold">{s}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {textRows.map((fg) => (
+            <tr key={fg}>
+              <th scope="row" className="p-3 text-left font-semibold">
+                {fg}
+                {fg === "border-strong" ? <span className="block font-normal text-ink-soft">UI, 3:1</span> : null}
+              </th>
+              {SURFACES.map((bg) => {
+                const c = checks.find((x) => x.fg === fg && x.bg === bg);
+                if (!c) return <td key={bg} />;
+                const isBoundary = fg === "border-strong";
+                return (
+                  <td key={bg} className="p-3" style={cell(fg, bg)}>
+                    <span className="flex items-center gap-1.5 font-bold">
+                      {c.pass ? <Check aria-hidden="true" size={16} /> : <X aria-hidden="true" size={16} />}
+                      {c.ratio.toFixed(2)}
+                      <span className="sr-only">{c.pass ? "passes" : "fails"}</span>
+                      {isBoundary ? (
+                        <span
+                          aria-hidden="true"
+                          className="ml-auto h-4 w-6 rounded-sm border-2"
+                          style={{ borderColor: colors[`${prefix}border-strong`] }}
+                        />
+                      ) : null}
+                    </span>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+          {checks
+            .filter((c) => c.kind === "control")
+            .map((c) => (
+              <tr key={`${c.fg}-${c.bg}`}>
+                <th scope="row" className="p-3 text-left font-semibold">
+                  {c.fg} on {c.bg}
+                </th>
+                <td colSpan={SURFACES.length} className="p-3" style={cell(c.fg, c.bg)}>
+                  <span className="flex items-center gap-1.5 font-bold">
+                    {c.pass ? <Check aria-hidden="true" size={16} /> : <X aria-hidden="true" size={16} />}
+                    {c.ratio.toFixed(2)}
+                    <span className="sr-only">{c.pass ? "passes" : "fails"}</span>
+                  </span>
+                </td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default function StyleguidePage() {
   const colors = readDesignColors("DESIGN.md");
-  const checks = buildChecks(colors);
-  const textRows = ["ink", "ink-soft", "accent-rose", "accent-blue", "danger", "success", "border-strong"];
 
   return (
     <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-md py-2xl md:px-lg md:py-3xl">
@@ -113,7 +150,6 @@ export default function StyleguidePage() {
               ["cards", "Cards"],
               ["badges", "Badges"],
               ["inputs", "Inputs"],
-              ["fan-art", "Fan art"],
               ["shapes", "Shapes and motion"],
             ].map(([id, label]) => (
               <li key={id}>
@@ -153,102 +189,50 @@ export default function StyleguidePage() {
                 </ul>
               </div>
             ))}
+            <div>
+              <h3 className="text-body-lg">Dark mode</h3>
+              <p className="mb-md text-body-sm text-ink-soft">
+                Each colour has a dark twin. The header toggle maps every base colour to its twin.
+              </p>
+              <ul className="grid grid-cols-2 gap-md sm:grid-cols-3 lg:grid-cols-4">
+                {darkTokens.map((token) => (
+                  <li key={token} className="flex flex-col gap-2">
+                    <div
+                      className="h-16 rounded-md shadow-soft"
+                      style={{ backgroundColor: colors[token] }}
+                    />
+                    <p className="text-body-sm">
+                      <span className="font-bold">{token}</span>
+                      <br />
+                      <span className="text-ink-soft">{colors[token]?.toUpperCase()}</span>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
         <section aria-labelledby="contrast">
           <SectionHeading
             id="contrast"
-            note="Computed live from DESIGN.md. Text needs 4.5:1. Border-strong is a UI boundary, so it needs 3:1. Run npm run contrast to check in the terminal."
+            note="Computed live from DESIGN.md, in light and in dark. Text needs 4.5:1. Border-strong is a UI boundary, so it needs 3:1. Run npm run contrast to check in the terminal."
           >
             Contrast
           </SectionHeading>
-          {/* `relative` keeps the table's sr-only spans inside this scroll box, so they can't widen the page. */}
-          <div className="relative overflow-x-auto rounded-lg shadow-soft">
-            <table className="w-full min-w-[44rem] border-collapse bg-surface-white text-body-sm">
-              <caption className="sr-only">Contrast ratio of each text color on each surface</caption>
-              <thead>
-                <tr>
-                  <th scope="col" className="p-3 text-left">Color</th>
-                  {SURFACES.map((s) => (
-                    <th key={s} scope="col" className="p-3 text-left font-semibold">{s}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {textRows.map((fg) => (
-                  <tr key={fg}>
-                    <th scope="row" className="p-3 text-left font-semibold">
-                      {fg}
-                      {fg === "border-strong" ? <span className="block font-normal text-ink-soft">UI, 3:1</span> : null}
-                    </th>
-                    {SURFACES.map((bg) => {
-                      const c = checks.find((x) => x.fg === fg && x.bg === bg);
-                      if (!c) return <td key={bg} />;
-                      const isBoundary = fg === "border-strong";
-                      return (
-                        <td key={bg} className={`p-3 ${bgClass[bg]} ${isBoundary ? "text-ink" : textClass[fg]}`}>
-                          <span className="flex items-center gap-1.5 font-bold">
-                            {c.pass ? <Check aria-hidden="true" size={16} /> : <X aria-hidden="true" size={16} />}
-                            {c.ratio.toFixed(2)}
-                            <span className="sr-only">{c.pass ? "passes" : "fails"}</span>
-                            {isBoundary ? (
-                              <span aria-hidden="true" className="ml-auto h-4 w-6 rounded-sm border-2 border-border-strong" />
-                            ) : null}
-                          </span>
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-                {checks
-                  .filter((c) => c.kind === "control")
-                  .map((c) => (
-                    <tr key={`${c.fg}-${c.bg}`}>
-                      <th scope="row" className="p-3 text-left font-semibold">
-                        {c.fg} on {c.bg}
-                      </th>
-                      <td colSpan={SURFACES.length} className={`p-3 ${bgClass[c.bg]} ${textClass[c.fg]}`}>
-                        <span className="flex items-center gap-1.5 font-bold">
-                          {c.pass ? <Check aria-hidden="true" size={16} /> : <X aria-hidden="true" size={16} />}
-                          {c.ratio.toFixed(2)}
-                          <span className="sr-only">{c.pass ? "passes" : "fails"}</span>
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
+          <div className="flex flex-col gap-xl">
+            <ContrastTable colors={colors} mode="light" />
+            <ContrastTable colors={colors} mode="dark" />
           </div>
         </section>
 
         <section aria-labelledby="type">
           <SectionHeading
             id="type"
-            note="Pairing A is built into the site. Swap by changing two lines in layout.tsx and DESIGN.md. Headings step down below 640px."
+            note="Fredoka for headings and Nunito Sans for body text (confirmed 2026-12-17). Headings step down below 640px."
           >
             Type
           </SectionHeading>
-          <div className="mb-xl grid gap-lg lg:grid-cols-3">
-            {pairings.map((p) => (
-              <Card key={p.key} tone={p.recommended ? "petal" : "white"} as="article" aria-label={`Pairing ${p.key}`}>
-                <div className="mb-md flex items-center gap-2">
-                  <Badge tone={p.recommended ? "status" : "mist"}>Pairing {p.key}</Badge>
-                  {p.recommended ? <Badge tone="tech">Recommended</Badge> : null}
-                </div>
-                <p className="text-body-sm font-bold" style={p.bodyStyle}>{p.name}</p>
-                <h3 className={`mt-sm text-h2 font-semibold leading-tight ${p.display}`} style={p.displayStyle}>
-                  Hi, I’m Patricia
-                </h3>
-                <p className={`mt-sm text-body-md ${p.body}`} style={p.bodyStyle}>
-                  I’m a junior web developer who likes clean, friendly websites. Quick brown foxes jump over lazy
-                  dogs 0123456789.
-                </p>
-                <p className="mt-md text-body-sm text-ink-soft" style={p.bodyStyle}>{p.why}</p>
-              </Card>
-            ))}
-          </div>
-
           <div className="flex flex-col gap-lg rounded-lg bg-surface-white p-lg shadow-soft">
             <p className="font-display text-display font-semibold tracking-display">Display 3.5rem</p>
             <p className="font-display text-h1 font-semibold tracking-h1">Heading 1, 3rem</p>
@@ -357,24 +341,6 @@ export default function StyleguidePage() {
               <TextAreaField id="sg-message" label="Message" placeholder="Say hi, or tell me about the role…" help="A few sentences is plenty." />
             </div>
           </form>
-        </section>
-
-        <section aria-labelledby="fan-art">
-          <SectionHeading id="fan-art" note="Layout for the About page's hobbies image. Artwork, alt text and credit are placeholders until chosen.">
-            Fan art frame
-          </SectionHeading>
-          <div className="grid items-start gap-xl md:grid-cols-2">
-            <FanArtFrame artist="TODO: artist name" />
-            <Card tone="petal">
-              <h3>How credits work</h3>
-              <ul className="mt-sm list-disc space-y-2 pl-5">
-                <li>The credit sits right under the image, always visible.</li>
-                <li>The artist’s name links to the original post or profile.</li>
-                <li>Alt text describes the picture. It is not the credit.</li>
-                <li>TODO: choose the artwork and get the artist’s permission.</li>
-              </ul>
-            </Card>
-          </div>
         </section>
 
         <section aria-labelledby="shapes">
