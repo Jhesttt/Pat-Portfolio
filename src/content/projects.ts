@@ -18,7 +18,7 @@ export type Project = {
 };
 
 /**
- * The four featured projects. Phase 3 adds the other four (Honeyworks, Blog Preview Card, Order Summary, Results Summary).
+ * The four featured projects, in display order: the two tall cards (URSAC, Rating) first, then the two wide screenshots. Phase 3 adds the other four (Honeyworks, Blog Preview Card, Order Summary, Results Summary).
  * Screenshots come from the v1 source folders, converted to WebP.
  */
 export const projects: Project[] = [
@@ -42,6 +42,27 @@ export const projects: Project[] = [
         alt: "Home page of the URSAC Event Booking System with a blue header, a welcome card and a \"No upcoming events\" banner.",
         width: 1200,
         height: 569,
+      },
+    ],
+    featured: true,
+  },
+  {
+    slug: "interactive-rating-component",
+    title: "Interactive Rating Component",
+    summary:
+      "A responsive rating card built with HTML, CSS and JavaScript, from a Frontend Mentor challenge.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    status: "Practice project",
+    links: {
+      github: { href: "https://github.com/ArevsTricia/Interactive-Rating-Component", label: "Code on GitHub" },
+      live: "https://arevstricia.github.io/Interactive-Rating-Component/",
+    },
+    images: [
+      {
+        src: "/projects/rating-component.webp",
+        alt: "A dark rating card asking \"How did we do?\" with five numbered buttons and an orange submit button.",
+        width: 1200,
+        height: 609,
       },
     ],
     featured: true,
@@ -79,27 +100,6 @@ export const projects: Project[] = [
         alt: "TechBlog home page with a featured article about free tech tools for students and a sidebar of technology posts.",
         width: 1200,
         height: 572,
-      },
-    ],
-    featured: true,
-  },
-  {
-    slug: "interactive-rating-component",
-    title: "Interactive Rating Component",
-    summary:
-      "A responsive rating card built with HTML, CSS and JavaScript, from a Frontend Mentor challenge.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    status: "Practice project",
-    links: {
-      github: { href: "https://github.com/ArevsTricia/Interactive-Rating-Component", label: "Code on GitHub" },
-      live: "https://arevstricia.github.io/Interactive-Rating-Component/",
-    },
-    images: [
-      {
-        src: "/projects/rating-component.webp",
-        alt: "A dark rating card asking \"How did we do?\" with five numbered buttons and an orange submit button.",
-        width: 1200,
-        height: 609,
       },
     ],
     featured: true,

@@ -9,9 +9,7 @@ import { profile } from "@/content/profile";
 export function Hero() {
   const { portrait } = profile;
   return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      <Blob tone="blush" className="absolute -left-20 -top-10 -z-10 h-64 w-80 opacity-60" />
-      <Blob tone="sky" className="absolute bottom-6 -right-16 -z-10 h-56 w-72 opacity-60" />
+    <section aria-labelledby="hero-title" className="relative isolate">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-2xl px-md py-2xl md:grid-cols-[1.2fr_1fr] md:px-lg md:py-3xl">
         <div className="flex flex-col items-start gap-md motion-safe:animate-rise">
           <Badge tone="status">{profile.availability}</Badge>
@@ -42,7 +40,10 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-[20rem] md:max-w-[24rem]">
+        <div className="relative isolate mx-auto w-full max-w-[15rem] sm:max-w-[20rem] md:max-w-[24rem]">
+          {/* Blobs peek out from behind the portrait. They stay inside the content width so nothing is cut off. */}
+          <Blob tone="blush" className="absolute -bottom-4 -left-4 -z-10 size-3/5" />
+          <Blob tone="sky" className="absolute -right-4 -top-4 -z-10 size-1/2" />
           {portrait ? (
             <Image
               src={portrait.src}

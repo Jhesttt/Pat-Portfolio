@@ -90,13 +90,16 @@ html[data-theme="dark"] {
   --color-success: var(--color-dark-success);
   --color-primary: var(--color-dark-accent-rose);
 
-  /* An ink-tinted shadow disappears on a dark page, so shadows go to black. */
+  /*
+   * Dark surfaces get depth from a lighter fill and a hairline edge, not a dark halo.
+   * A black shadow on a near-black page only muddies the edges, so the drop shadow stays very faint.
+   */
   --shadow-soft:
-    0 1px 2px oklch(0 0 0 / 0.4),
-    0 8px 24px -10px oklch(0 0 0 / 0.55);
+    0 0 0 1px oklch(1 0 0 / 0.07),
+    0 10px 24px -16px oklch(0 0 0 / 0.5);
   --shadow-lift:
-    0 2px 4px oklch(0 0 0 / 0.4),
-    0 16px 32px -12px oklch(0 0 0 / 0.65);
+    0 0 0 1px oklch(1 0 0 / 0.14),
+    0 16px 32px -18px oklch(0 0 0 / 0.6);
 
   /* The image edge flips to white so it still reads against a dark surface. */
   --image-edge: oklch(1 0 0 / 0.1);

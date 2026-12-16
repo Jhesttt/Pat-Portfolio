@@ -10,7 +10,7 @@ export function ContactSection() {
       aria-labelledby="contact-title"
       className="relative isolate mx-auto mt-3xl w-full max-w-6xl px-md md:mt-4xl md:px-lg"
     >
-      <Blob tone="mist" className="absolute -right-10 -top-10 -z-10 h-48 w-64 opacity-70" />
+      <Blob tone="mist" className="absolute -right-4 -top-6 -z-10 h-40 w-56 opacity-70" />
       <div className="grid items-start gap-xl md:grid-cols-[1fr_1.2fr]">
         <SectionHeading
           id="contact-title"
