@@ -1,4 +1,4 @@
-import { Code, Database, LayoutTemplate, Sparkles, Wrench, type LucideIcon } from "lucide-react";
+import { Blocks, Code, Database, LayoutTemplate, Sparkles, Wrench, type LucideIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -7,10 +7,11 @@ import { revealDelay } from "@/lib/reveal";
 
 const icons: Record<string, LucideIcon> = {
   "Front end": Code,
-  CMS: LayoutTemplate,
+  WordPress: LayoutTemplate,
   "Back end and data": Database,
   Tools: Wrench,
   "AI tools": Sparkles,
+  "Low-code": Blocks,
 };
 
 export function SkillsSection() {
