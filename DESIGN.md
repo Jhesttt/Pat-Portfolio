@@ -359,7 +359,7 @@ Subtle and purposeful, 150–300ms, ease-out.
 - Cards: a 2px hover lift.
 - Buttons: a small press (scale to 0.96) on `:active`.
 - Mobile menu: the drawer slides in from the right over 300ms with a fading scrim.
-- Journey timeline: as it scrolls into view the line draws across (down, on phones) over 800ms, the one motion allowed past 300ms, and the four milestones fade up 220ms apart behind it. The "Now" dot pings three times (4.8s).
+- Journey timeline: as it scrolls into view the line draws across (down, on phones) over 800ms, the one motion allowed past 300ms, and the four milestones fade up 220ms apart behind it. The "Now" dot pings three times (4.8s). The About page timeline is vertical and newest first: each milestone fades in, then its line segment draws down to the next (400ms each), so the line ends at the last dot.
 - Hobby tiles: lift 4px and tilt 1.5° on hover, alternating left and right, while the icon wiggles once (0.5s).
 
 Under `prefers-reduced-motion: reduce`, all transitions and animations are removed and nothing moves. No scroll hijacking, no parallax, no 3D.
