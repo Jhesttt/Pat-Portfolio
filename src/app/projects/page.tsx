@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { ClosingCta } from "@/components/closing-cta";
 import { ProjectGrid } from "@/components/project-card";
 import { Badge } from "@/components/ui/badge";
-import { Blob, BlobPair } from "@/components/ui/blob";
-import { ButtonLink } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { BlobPair } from "@/components/ui/blob";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { socialLinks } from "@/content/links";
 import { featuredProjects, moreProjects, projects, type ProjectStatus } from "@/content/projects";
-import { revealDelay } from "@/lib/reveal";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -30,8 +26,6 @@ const statusCounts = Object.entries(
     return acc;
   }, {}),
 ) as [ProjectStatus, number][];
-
-const linkedIn = socialLinks.find((link) => link.label === "LinkedIn");
 
 export default function ProjectsPage() {
   return (
@@ -92,33 +86,7 @@ export default function ProjectsPage() {
         <ProjectGrid projects={moreProjects} />
       </section>
 
-      <section aria-labelledby="next-title" className="mx-auto mt-3xl w-full max-w-6xl px-md md:mt-4xl md:px-lg">
-        <div data-reveal style={revealDelay(0)} className="relative isolate">
-          {/* Peeks out from behind the card's top-right corner. */}
-          <Blob
-            tone="mist"
-            className="absolute -right-6 -top-8 -z-10 hidden size-24 opacity-80 motion-safe:animate-float lg:block"
-          />
-          <Card tone="lilac" className="flex flex-col items-start gap-md md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-col gap-2">
-              <h2 id="next-title" className="text-h3">
-                Let&rsquo;s work together
-              </h2>
-              <p className="text-ink-soft">I&rsquo;m open to junior web developer roles. Send a message or find me on LinkedIn.</p>
-            </div>
-            <div className="flex flex-wrap gap-md">
-              <ButtonLink href="/#contact" icon={<ArrowRight size={20} strokeWidth={2} />}>
-                Say hello
-              </ButtonLink>
-              {linkedIn ? (
-                <ButtonLink href={linkedIn.href} variant="secondary">
-                  LinkedIn
-                </ButtonLink>
-              ) : null}
-            </div>
-          </Card>
-        </div>
-      </section>
+      <ClosingCta />
     </main>
   );
 }

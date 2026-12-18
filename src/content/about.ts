@@ -1,3 +1,30 @@
+/**
+ * The About page bio. Built from v1's About intro (CONTENT_INVENTORY section 3), cut down and kept to facts
+ * already on the site. TODO: Patricia confirms the wording.
+ */
+export const bio: string[] = [
+  "I'm Pat, a Computer Engineering graduate from the University of Rizal System. I build clean, friendly websites with HTML, CSS, JavaScript and WordPress.",
+  "For our thesis, my team built a campus event booking system, and I worked on the React front end. I keep practising with Frontend Mentor challenges and WordPress builds, and I'm looking for my first web developer role.",
+];
+
+/** Quick facts beside the bio, for readers who skim. Every value repeats something stated elsewhere on the site. */
+export const quickFacts: { label: string; value: string }[] = [
+  { label: "Degree", value: "BS Computer Engineering, 2025" },
+  { label: "Works with", value: "HTML, CSS, JavaScript, WordPress" },
+  // Mirrors the current timeline milestone. TODO: update with the Accenture TODOs below.
+  { label: "Now", value: "Content Moderator at Accenture" },
+  // Mirrors profile.availability. TODO: Patricia confirms she wants this shown.
+  { label: "Looking for", value: "A junior web developer role" },
+];
+
+export type Certification = { title: string; issuer: string; date: string };
+
+/** From v1 and the CV. */
+export const certifications: Certification[] = [
+  { title: "NC II Computer System Servicing", issuer: "TESDA", date: "Jun 2025" },
+  { title: "OJT Completion Certificate", issuer: "Energy Regulatory Commission", date: "Jul 2024" },
+];
+
 export type MilestoneKind = "education" | "training" | "certification" | "work";
 
 export type Milestone = {

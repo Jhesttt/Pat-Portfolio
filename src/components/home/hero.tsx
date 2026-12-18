@@ -1,9 +1,9 @@
-import { ArrowRight, Download, UserRound } from "lucide-react";
+import { ArrowRight, UserRound } from "lucide-react";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Blob } from "@/components/ui/blob";
-import { Button, ButtonLink } from "@/components/ui/button";
-import { cv } from "@/content/links";
+import { CvButton } from "@/components/cv-button";
+import { ButtonLink } from "@/components/ui/button";
 import { profile } from "@/content/profile";
 
 // Where each sticker sits around the portrait, with a slight tilt and a staggered float.
@@ -29,21 +29,8 @@ export function Hero() {
             <ButtonLink href="/projects" icon={<ArrowRight size={20} strokeWidth={2} />}>
               View projects
             </ButtonLink>
-            {cv.href ? (
-              <ButtonLink
-                href={cv.href}
-                variant="secondary"
-                icon={<Download size={20} strokeWidth={2} />}
-                download={cv.fileName}
-              >
-                Download CV
-              </ButtonLink>
-            ) : (
-              // TODO: the new CV is not ready. See src/content/links.ts.
-              <Button variant="secondary" disabled icon={<Download size={20} strokeWidth={2} />}>
-                CV coming soon
-              </Button>
-            )}
+            {/* TODO: the new CV is not ready, so this shows "CV coming soon". See src/content/links.ts. */}
+            <CvButton />
           </div>
         </div>
 

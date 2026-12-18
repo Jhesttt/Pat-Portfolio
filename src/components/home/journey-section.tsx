@@ -1,16 +1,10 @@
-import { ArrowRight, Award, Briefcase, GraduationCap, Wrench, type LucideIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { milestoneIcons } from "@/components/milestone-icons";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { timeline, type MilestoneKind } from "@/content/about";
+import { timeline } from "@/content/about";
 import { revealDelay } from "@/lib/reveal";
-
-const icons: Record<MilestoneKind, LucideIcon> = {
-  education: GraduationCap,
-  training: Wrench,
-  certification: Award,
-  work: Briefcase,
-};
 
 /**
  * A short timeline. When it scrolls into view the line draws across (down, on phones) and the milestones
@@ -39,7 +33,7 @@ export function JourneySection() {
 
         <ol className="relative grid gap-xl md:grid-cols-4 md:gap-lg">
           {timeline.map((milestone, i) => {
-            const Icon = icons[milestone.kind];
+            const Icon = milestoneIcons[milestone.kind];
             return (
               <li
                 key={milestone.title}
