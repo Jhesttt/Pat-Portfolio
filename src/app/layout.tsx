@@ -18,7 +18,10 @@ const nunitoSans = Nunito_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Patricia Arevalo — Web Developer",
+  title: {
+    default: "Patricia Arevalo | Web Developer",
+    template: "%s | Patricia Arevalo",
+  },
   description:
     "Patricia Arevalo is a junior web developer. See her projects, skills and how to get in touch.",
 };

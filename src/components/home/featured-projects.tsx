@@ -1,9 +1,8 @@
 import { ArrowRight } from "lucide-react";
-import { ProjectCard } from "@/components/project-card";
+import { ProjectGrid } from "@/components/project-card";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { featuredProjects } from "@/content/projects";
-import { revealDelay } from "@/lib/reveal";
 
 export function FeaturedProjects() {
   return (
@@ -17,13 +16,7 @@ export function FeaturedProjects() {
       >
         Featured projects
       </SectionHeading>
-      <ul className="grid gap-lg md:grid-cols-2">
-        {featuredProjects.map((project, i) => (
-          <li key={project.slug} data-reveal style={revealDelay(i)}>
-            <ProjectCard project={project} />
-          </li>
-        ))}
-      </ul>
+      <ProjectGrid projects={featuredProjects} />
       <div className="mt-xl">
         <ButtonLink href="/projects" variant="secondary" icon={<ArrowRight size={20} strokeWidth={2} />}>
           See all projects

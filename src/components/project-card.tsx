@@ -4,6 +4,20 @@ import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { Project } from "@/content/projects";
+import { revealDelay } from "@/lib/reveal";
+
+/** Two columns from md up. Each card fades up on scroll, staggered by its position. */
+export function ProjectGrid({ projects }: { projects: Project[] }) {
+  return (
+    <ul className="grid gap-lg md:grid-cols-2">
+      {projects.map((project, i) => (
+        <li key={project.slug} data-reveal style={revealDelay(i)}>
+          <ProjectCard project={project} />
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /** A project with its screenshot, honest status, tech, a one-line summary and any links. */
 export function ProjectCard({ project }: { project: Project }) {
