@@ -18,8 +18,10 @@ export type Project = {
 };
 
 /**
- * The four featured projects, in display order: the two tall cards (URSAC, Rating) first, then the two wide screenshots. Phase 3 adds the other four (Honeyworks, Blog Preview Card, Order Summary, Results Summary).
- * Screenshots come from the v1 source folders, converted to WebP.
+ * Display order. The four featured projects come first: the two tall cards (URSAC, Rating), then the two wide screenshots.
+ * The other four appear only on /projects.
+ * Featured screenshots come from the v1 source folders. The other four were captured from their live GitHub Pages sites on 2026-12-19 at 1200x600.
+ * All are WebP.
  */
 export const projects: Project[] = [
   {
@@ -104,6 +106,90 @@ export const projects: Project[] = [
     ],
     featured: true,
   },
+  {
+    slug: "honeyworks-fan-page",
+    title: "HoneyWorks Fan Page",
+    summary:
+      "Patricia's first web page: a fan site for the Japanese music group HoneyWorks, with image galleries and music videos.",
+    // TODO: confirm with Patricia that she wants a fan page in a job portfolio. The artwork belongs to HoneyWorks.
+    tech: ["HTML", "CSS"],
+    status: "Personal project",
+    note: "A fan page. The artwork belongs to HoneyWorks.",
+    links: {
+      github: { href: "https://github.com/ArevsTricia/HoneyWorks", label: "Code on GitHub" },
+      live: "https://arevstricia.github.io/HoneyWorks/",
+    },
+    images: [
+      {
+        src: "/projects/honeyworks.webp",
+        alt: "HoneyWorks fan page header: the group's logo over an anime illustration of a wedding party under a flower arch.",
+        width: 1200,
+        height: 600,
+      },
+    ],
+    featured: false,
+  },
+  {
+    slug: "blog-preview-card",
+    title: "Blog Preview Card",
+    summary: "A blog preview card with a bold offset shadow, from a Frontend Mentor challenge.",
+    tech: ["HTML", "CSS"],
+    status: "Practice project",
+    links: {
+      github: { href: "https://github.com/ArevsTricia/Blog-preview-card", label: "Code on GitHub" },
+      live: "https://arevstricia.github.io/Blog-preview-card/",
+    },
+    images: [
+      {
+        src: "/projects/blog-preview-card.webp",
+        alt: "A white blog card on a yellow background with a \"Learning\" tag, the title \"HTML & CSS foundations\" and an author avatar.",
+        width: 1200,
+        height: 600,
+      },
+    ],
+    featured: false,
+  },
+  {
+    slug: "order-summary",
+    title: "Order Summary",
+    summary: "A checkout card for a music subscription plan, from a Frontend Mentor challenge.",
+    tech: ["HTML", "CSS"],
+    status: "Practice project",
+    links: {
+      github: { href: "https://github.com/ArevsTricia/Order-Summary", label: "Code on GitHub" },
+      live: "https://arevstricia.github.io/Order-Summary/",
+    },
+    images: [
+      {
+        src: "/projects/order-summary.webp",
+        alt: "An order summary card with a dancing figure illustration, an annual plan at $59.99 a year and a purple \"Proceed to Payment\" button.",
+        width: 1200,
+        height: 600,
+      },
+    ],
+    featured: false,
+  },
+  {
+    slug: "results-summary",
+    title: "Results Summary",
+    summary: "A test results card showing an overall score and four category scores, from a Frontend Mentor challenge.",
+    tech: ["HTML", "CSS"],
+    status: "Practice project",
+    links: {
+      github: { href: "https://github.com/ArevsTricia/Result-Summary", label: "Code on GitHub" },
+      live: "https://arevstricia.github.io/Result-Summary/",
+    },
+    images: [
+      {
+        src: "/projects/results-summary.webp",
+        alt: "A two-panel results card: a purple panel with a score of 76 out of 100, and a summary of reaction, memory, verbal and visual scores.",
+        width: 1200,
+        height: 600,
+      },
+    ],
+    featured: false,
+  },
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
+export const moreProjects = projects.filter((p) => !p.featured);
