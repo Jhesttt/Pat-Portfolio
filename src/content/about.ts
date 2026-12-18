@@ -40,7 +40,7 @@ export type Milestone = {
 };
 
 /**
- * Patricia's timeline, oldest first so it reads as a journey. The About page (Phase 4) can reuse it.
+ * Patricia's timeline, oldest first so it reads as a journey on Home. The About page shows it newest first.
  * Sources: the v1 CV for education, OJT and TESDA; the user (2026-12-17) for Accenture.
  */
 export const timeline: Milestone[] = [
