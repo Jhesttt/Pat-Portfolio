@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { ProjectGrid } from "@/components/project-card";
 import { Badge } from "@/components/ui/badge";
-import { Blob, BlobPair } from "@/components/ui/blob";
+import { Blob, BlobPair, GutterLayer, gutterLeft, gutterRight } from "@/components/ui/blob";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -37,14 +37,16 @@ export default function ProjectsPage() {
   return (
     <main id="main" className="flex-1 overflow-x-clip">
       <header className="relative isolate">
-        {/* Blob pairs sit only in empty space beside headings, so they are hidden below lg (see BlobPair). */}
-        <div className="relative mx-auto flex w-full max-w-6xl flex-col items-start gap-md px-md pb-xl pt-2xl md:px-lg md:pt-3xl motion-safe:animate-rise">
+        {/* Background blobs sit in the page margins and alternate sides down the page (see GutterLayer). */}
+        <GutterLayer>
           <BlobPair
             big="blush"
             small="sky"
-            className="right-lg top-2xl h-48 w-72 xl:right-24 xl:h-56 xl:w-80"
+            className={`${gutterRight} top-2xl h-52 w-72`}
             smallClassName="-bottom-5 -left-8 size-20"
           />
+        </GutterLayer>
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-md px-md pb-xl pt-2xl md:px-lg md:pt-3xl motion-safe:animate-rise">
           <h1 className="font-display text-h1">Projects</h1>
           <p className="max-w-[40rem] text-pretty text-body-lg">
             Everything I&rsquo;ve built so far, from a team thesis app to small coding challenges. Each card says what
@@ -62,8 +64,16 @@ export default function ProjectsPage() {
         </div>
       </header>
 
-      {/* No blobs here: the header pair sits just above, and two clusters this close read as one crowded corner. */}
-      <section aria-labelledby="featured-title" className="mx-auto w-full max-w-6xl px-md pt-xl md:px-lg">
+      <section aria-labelledby="featured-title" className="relative isolate mx-auto w-full max-w-6xl px-md pt-xl md:px-lg">
+        <GutterLayer>
+          <BlobPair
+            big="mist"
+            small="blush"
+            className={`${gutterLeft} top-[26%] h-60 w-48`}
+            smallClassName="-bottom-6 left-1/3 size-16"
+          />
+          <Blob tone="sky" className={`${gutterRight} bottom-[16%] h-44 w-40 opacity-70 motion-safe:animate-float`} />
+        </GutterLayer>
         <SectionHeading
           id="featured-title"
           intro="The four that show the most: a React thesis app, two WordPress sites and a JavaScript challenge."
@@ -77,12 +87,15 @@ export default function ProjectsPage() {
         aria-labelledby="more-title"
         className="relative isolate mx-auto mt-3xl w-full max-w-6xl px-md md:mt-4xl md:px-lg"
       >
-        <BlobPair
-          big="sky"
-          small="petal"
-          className="right-lg top-0 h-28 w-44 xl:right-32"
-          smallClassName="-left-6 -top-4 size-14"
-        />
+        <GutterLayer>
+          <BlobPair
+            big="blush"
+            small="mist"
+            className={`${gutterRight} top-[24%] h-56 w-48`}
+            smallClassName="-top-6 left-1/4 size-16"
+          />
+          <Blob tone="mist" className={`${gutterLeft} bottom-[14%] h-48 w-44 opacity-70 motion-safe:animate-float`} />
+        </GutterLayer>
         <SectionHeading
           id="more-title"
           intro="Three Frontend Mentor challenges in HTML and CSS, and the very first web page I made."

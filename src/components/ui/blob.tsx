@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type BlobTone = "blush" | "petal" | "mist" | "sky";
 
 const tones: Record<BlobTone, string> = {
@@ -8,8 +10,29 @@ const tones: Record<BlobTone, string> = {
 };
 
 /**
+ * Background blobs live in the page margins, outside the 72rem (max-w-6xl) content column, and tuck behind the
+ * card edges. Put a GutterLayer inside any `relative isolate` element that is centred on the page (a section or a
+ * full-width header). It spans the full viewport width and is hidden below xl, where the margins are too thin.
+ * Inside it, position blobs with gutterLeft or gutterRight plus a top or bottom value. Keep blobs level with cards,
+ * not headings, so no blob sits behind loose text.
+ */
+export function GutterLayer({ children }: { children: ReactNode }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 hidden w-screen -translate-x-1/2 xl:block"
+    >
+      {children}
+    </div>
+  );
+}
+
+/** 8rem outside the content column, but never closer than 1rem to the window edge, so a blob is never cut off. */
+export const gutterLeft = "absolute left-[max(1rem,calc(50%-44rem))]";
+export const gutterRight = "absolute right-[max(1rem,calc(50%-44rem))]";
+
+/**
  * A big blob with a small one overlapping its edge (never sitting fully inside it). Both float briefly.
- * Hidden below lg: on narrower screens there is no empty space for them, so they would sit behind text or cards.
  * `className` positions and sizes the pair; `smallClassName` sizes the small blob and places it over an edge,
  * for example "-bottom-6 -left-8 size-20".
  */
@@ -25,7 +48,7 @@ export function BlobPair({
   smallClassName?: string;
 }) {
   return (
-    <div aria-hidden="true" className={`pointer-events-none absolute -z-10 hidden lg:block ${className}`}>
+    <div aria-hidden="true" className={`pointer-events-none ${className}`}>
       <Blob tone={big} className="size-full opacity-70 motion-safe:animate-float" />
       <Blob
         tone={small}
