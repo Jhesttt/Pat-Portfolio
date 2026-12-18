@@ -73,8 +73,9 @@ export const projects: Project[] = [
     slug: "hinabiph",
     title: "HinabiPH",
     summary:
-      "A practice online store for handwoven Filipino bags, built on WordPress with Elementor and WooCommerce.",
-    // TODO: confirm HinabiPH is a practice brand and what was configured ("payment setup" in v1 is unconfirmed).
+      "A sample online store for a practice brand of handwoven Filipino bags, built on WordPress with Elementor and WooCommerce.",
+    // Confirmed 2026-12-19: HinabiPH is a practice brand Patricia made up for this sample project, not a client.
+    // v1's "payment setup" claim is unconfirmed, so the summary leaves it out.
     tech: ["WordPress", "Elementor", "WooCommerce"],
     status: "Practice project",
     links: {},
@@ -110,7 +111,7 @@ export const projects: Project[] = [
     slug: "honeyworks-fan-page",
     title: "HoneyWorks Fan Page",
     summary:
-      "Patricia's first web page: a fan site for the Japanese music group HoneyWorks, with image galleries and music videos.",
+      "Patricia's first web page, built in her sophomore year of college: a fan site for the Japanese music group HoneyWorks, with galleries and music videos.",
     // TODO: confirm with Patricia that she wants a fan page in a job portfolio. The artwork belongs to HoneyWorks.
     tech: ["HTML", "CSS"],
     status: "Personal project",
