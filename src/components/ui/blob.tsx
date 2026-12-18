@@ -7,6 +7,34 @@ const tones: Record<BlobTone, string> = {
   sky: "bg-surface-sky",
 };
 
+/**
+ * A big blob with a small one overlapping its edge (never sitting fully inside it). Both float briefly.
+ * Hidden below lg: on narrower screens there is no empty space for them, so they would sit behind text or cards.
+ * `className` positions and sizes the pair; `smallClassName` sizes the small blob and places it over an edge,
+ * for example "-bottom-6 -left-8 size-20".
+ */
+export function BlobPair({
+  big,
+  small,
+  className = "",
+  smallClassName = "",
+}: {
+  big: BlobTone;
+  small: BlobTone;
+  className?: string;
+  smallClassName?: string;
+}) {
+  return (
+    <div aria-hidden="true" className={`pointer-events-none absolute -z-10 hidden lg:block ${className}`}>
+      <Blob tone={big} className="size-full opacity-70 motion-safe:animate-float" />
+      <Blob
+        tone={small}
+        className={`absolute opacity-80 motion-safe:animate-float motion-safe:[animation-delay:400ms] ${smallClassName}`}
+      />
+    </div>
+  );
+}
+
 /** A soft decorative blob. Surface colours only, hidden from assistive technology, never behind low-contrast text. */
 export function Blob({
   tone = "blush",

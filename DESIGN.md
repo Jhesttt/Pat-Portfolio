@@ -346,7 +346,7 @@ Shadows are defined in the theme file as `--shadow-soft` and `--shadow-lift`, bu
 
 ## Shapes
 
-Everything is round. Buttons and badges are pills (`full`). Cards use `lg` (24px), inputs use `md` (16px) and large feature panels use `xl` (32px). Decorative blob shapes sit behind the hero and section headings. They are surfaces only, hidden from assistive technology, and never behind text that falls below its contrast ratio.
+Everything is round. Buttons and badges are pills (`full`). Cards use `lg` (24px), inputs use `md` (16px) and large feature panels use `xl` (32px). Decorative blob shapes sit behind the hero and section headings. They are surfaces only, hidden from assistive technology, and never behind text that falls below its contrast ratio. When two blobs pair up, the small one overlaps the big one's edge and never sits fully inside it. Blobs that only fit in the empty space beside a heading are hidden below 1024px (`lg`), where that space does not exist.
 
 ## Motion
 
