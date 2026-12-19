@@ -8,14 +8,18 @@ export const profile = {
   greeting: "Hello, I'm Pat!",
   /**
    * Three tools shown as stickers around the portrait. Must also appear in src/content/skills.ts.
-   * TODO: on phones the stickers sit too close to the portrait. Re-place them once the real portrait is in.
    */
   heroStickers: ["HTML", "WordPress", "React"],
   /** Patricia confirmed this line (2026-12-19). */
   availability: "Open to junior web developer roles",
   /**
-   * TODO: clean portrait. The v1 portraits (my-pic1.png, my-pic2.png) have a speech bubble, frame and crown baked in.
-   * Until the original photo or a plain cut-out arrives, the hero shows a placeholder.
+   * From Patricia's graduation pictorial (the seated, angled shot, chosen 2026-12-19). Cropped chest-up to a
+   * square, 960px for the 384px frame at 2.5x. She angles toward the hero text on the left.
    */
-  portrait: null as { src: string; alt: string; width: number; height: number } | null,
+  portrait: {
+    src: "/patricia-arevalo-portrait.webp",
+    alt: "Patricia Arevalo smiling, in a cream Filipiniana top with a pearl necklace and a flower brooch.",
+    width: 960,
+    height: 960,
+  } as { src: string; alt: string; width: number; height: number } | null,
 } as const;

@@ -7,8 +7,10 @@ import { ButtonLink } from "@/components/ui/button";
 import { profile } from "@/content/profile";
 
 // Where each sticker sits around the portrait, with a slight tilt and a staggered float.
+// Checked with the real portrait (2026-12-19) from 360 to 1440px: no sticker covers her face. From 768 to 1023px the
+// portrait column meets the page margin, so the right sticker pulls back in to stay on screen.
 const stickerPlacement = [
-  "-right-3 top-[38%] rotate-[6deg] motion-safe:[animation-delay:200ms] sm:-right-8",
+  "-right-3 top-[38%] rotate-[6deg] motion-safe:[animation-delay:200ms] sm:-right-8 md:-right-3 lg:-right-8",
   "-left-3 bottom-[18%] rotate-[-5deg] motion-safe:[animation-delay:700ms] sm:-left-8",
   "right-[12%] -bottom-3 rotate-[3deg] motion-safe:[animation-delay:1100ms]",
 ];
