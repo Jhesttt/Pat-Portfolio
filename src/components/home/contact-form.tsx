@@ -79,7 +79,7 @@ export function ContactForm() {
       name: String(data.get("name")).trim(),
       email: String(data.get("email")).trim(),
       message: String(data.get("message")).trim(),
-      company: String(data.get("company") ?? ""),
+      company: String(data.get("contact_hp") ?? ""),
       elapsedMs: Math.round(performance.now() - shownAt.current),
     };
 
@@ -133,10 +133,12 @@ export function ContactForm() {
         error={errors.message}
       />
 
-      {/* Honeypot: people never see or reach it, but bots fill it in. The server quietly drops any message that has it. */}
+      {/* Honeypot: people never see or reach it, but bots fill it in. The server quietly drops any message that has it.
+          Its name means nothing to browser autofill: as "company" (an organization field), Chrome could fill it and
+          silently drop a real message. */}
       <div className="sr-only" inert>
-        <label htmlFor="contact-company">Leave this field empty</label>
-        <input id="contact-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="contact-hp">Leave this field empty</label>
+        <input id="contact-hp" name="contact_hp" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className="flex flex-col items-start">

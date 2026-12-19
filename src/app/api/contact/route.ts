@@ -46,6 +46,8 @@ export async function POST(request: Request) {
 
   // Bots fill the hidden field or submit instantly. Tell them it worked so they don't retry, and send nothing.
   if (company || elapsedMs < CONTACT_LIMITS.minFillMs) {
+    // Logged so a real message dropped by mistake shows up in the Vercel logs. No message text or sender details.
+    console.warn(`Contact form: dropped as a bot (${company ? "honeypot filled" : `sent after ${elapsedMs} ms`}).`);
     return reply({ ok: true });
   }
 
@@ -57,7 +59,7 @@ export async function POST(request: Request) {
   }
 
   const resend = new Resend(apiKey);
-  const { error } = await resend.emails.send({
+  const { data, error } = await resend.emails.send({
     from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
     to,
     // Replying in the inbox goes straight to the sender.
@@ -72,5 +74,6 @@ export async function POST(request: Request) {
     return reply({ ok: false, error: "send-failed" }, 502);
   }
 
+  console.info(`Contact form: sent through Resend (id ${data?.id ?? "unknown"}).`);
   return reply({ ok: true });
 }
