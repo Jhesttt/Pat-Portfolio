@@ -7,7 +7,7 @@ import { revealDelay } from "@/lib/reveal";
 
 const icons: Record<string, LucideIcon> = {
   "Front end": Code,
-  WordPress: LayoutTemplate,
+  "CMS and page builders": LayoutTemplate,
   "Back end and data": Database,
   Tools: Wrench,
   "AI tools": Sparkles,

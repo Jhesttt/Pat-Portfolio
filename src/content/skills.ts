@@ -9,11 +9,13 @@ export type SkillGroup = {
  * Node.js and Express are left out on purpose: teammates handled them.
  * No proficiency levels, since a bar or percentage would be an invented number.
  * Added 2026-12-19 at Patricia's request: WooCommerce (used on HinabiPH) and Microsoft Power Apps.
- * TODO: Patricia confirms she can talk about each skill in an interview.
+ * Patricia confirmed (2026-12-19) she can talk about every skill here in an interview.
+ * "CMS and page builders" replaces the "WordPress" group title (2026-12-19), with Elementor (HinabiPH) and
+ * Kadence Blocks (TechBlog) added from her own projects. Power Apps is a low-code app platform, not a CMS.
  */
 export const skillGroups: SkillGroup[] = [
   { title: "Front end", skills: ["HTML", "CSS", "JavaScript", "React", "Materialize CSS"] },
-  { title: "WordPress", skills: ["WordPress", "WooCommerce"] },
+  { title: "CMS and page builders", skills: ["WordPress", "WooCommerce", "Elementor", "Kadence Blocks"] },
   { title: "Back end and data", skills: ["PHP", "MySQL", "Firebase"] },
   { title: "Tools", skills: ["Git", "GitHub", "Figma"] },
   { title: "Low-code", skills: ["Microsoft Power Apps"] },

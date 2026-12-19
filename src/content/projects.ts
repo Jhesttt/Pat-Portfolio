@@ -112,7 +112,7 @@ export const projects: Project[] = [
     title: "HoneyWorks Fan Page",
     summary:
       "Patricia's first web page, built in her sophomore year of college: a fan site for the Japanese music group HoneyWorks, with galleries and music videos.",
-    // TODO: confirm with Patricia that she wants a fan page in a job portfolio. The artwork belongs to HoneyWorks.
+    // Patricia wants this in her portfolio (2026-12-19). The artwork belongs to HoneyWorks, as the note says.
     tech: ["HTML", "CSS"],
     status: "Personal project",
     note: "A fan page. The artwork belongs to HoneyWorks.",

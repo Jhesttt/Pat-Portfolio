@@ -11,7 +11,7 @@ export const profile = {
    * TODO: on phones the stickers sit too close to the portrait. Re-place them once the real portrait is in.
    */
   heroStickers: ["HTML", "WordPress", "React"],
-  /** TODO: confirm Patricia wants this availability line shown. */
+  /** Patricia confirmed this line (2026-12-19). */
   availability: "Open to junior web developer roles",
   /**
    * TODO: clean portrait. The v1 portraits (my-pic1.png, my-pic2.png) have a speech bubble, frame and crown baked in.

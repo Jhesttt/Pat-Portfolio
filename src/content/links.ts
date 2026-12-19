@@ -2,7 +2,7 @@
 export const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/patricia-arevalo-164524371/" },
   { label: "GitHub", href: "https://github.com/ArevsTricia" },
-  // TODO: Patricia decides whether Facebook stays. LinkedIn and GitHub matter most for job hunting.
+  // Patricia chose to keep Facebook (2026-12-19).
   { label: "Facebook", href: "https://www.facebook.com/arevs.tricia" },
 ] as const;
 

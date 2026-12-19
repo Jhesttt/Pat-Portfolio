@@ -1,6 +1,6 @@
 /**
  * The About page bio. Built from v1's About intro (CONTENT_INVENTORY section 3), cut down and kept to facts
- * already on the site. TODO: Patricia confirms the wording.
+ * already on the site. Approved by Patricia 2026-12-19.
  */
 export const bio: string[] = [
   "I'm Pat, a Computer Engineering graduate from the University of Rizal System. I build clean, friendly websites with HTML, CSS, JavaScript and WordPress.",
@@ -11,9 +11,9 @@ export const bio: string[] = [
 export const quickFacts: { label: string; value: string }[] = [
   { label: "Degree", value: "BS Computer Engineering, 2025" },
   { label: "Works with", value: "HTML, CSS, JavaScript, WordPress" },
-  // Mirrors the current timeline milestone. TODO: update with the Accenture TODOs below.
-  { label: "Now", value: "Content Moderator at Accenture" },
-  // Mirrors profile.availability. TODO: Patricia confirms she wants this shown.
+  // Mirrors the current timeline milestone.
+  { label: "Now", value: "Data Analyst at Accenture" },
+  // Mirrors profile.availability.
   { label: "Looking for", value: "A junior web developer role" },
 ];
 
@@ -41,7 +41,8 @@ export type Milestone = {
 
 /**
  * Patricia's timeline, oldest first so it reads as a journey on Home. The About page shows it newest first.
- * Sources: the v1 CV for education, OJT and TESDA; the user (2026-12-17) for Accenture.
+ * Sources: the v1 CV for education and TESDA; Patricia via the user (2026-12-19) for the OJT and Accenture lines.
+ * Fuller work details for the CV live in PROJECT_BRIEF.md section 3.1, outside the repo.
  */
 export const timeline: Milestone[] = [
   {
@@ -56,7 +57,7 @@ export const timeline: Milestone[] = [
     period: "Jun – Jul 2024",
     title: "On-the-job training",
     org: "Energy Regulatory Commission",
-    // TODO: one line on what she did. The CV has two bullets (reporting website bugs; PC setup and troubleshooting). Confirm before use.
+    note: "Reported website bugs, set up and troubleshot PCs and printers, and resolved PC support tickets.",
   },
   {
     kind: "certification",
@@ -67,9 +68,11 @@ export const timeline: Milestone[] = [
   {
     kind: "work",
     period: "May 2026 – Present",
-    title: "Content Moderator",
-    // TODO: confirm Accenture can be named publicly, add one line on the work, and update the end date if she resigns.
+    // Title as Patricia asked (2026-12-19). Her internal title is Trust & Safety New Associate (CL-13).
+    title: "Data Analyst",
     org: "Accenture",
+    // The data is confidential, so the line stays general. TODO: update the end date if she resigns.
+    note: "Handles about 800 confidential data items a day, and as the team's Sub Captain Tech POC, tracks its tickets, clears blockers and routes issues to the right teams.",
     current: true,
   },
 ];
@@ -80,7 +83,7 @@ export type Hobby = {
   icon: "book" | "gamepad" | "palette" | "film";
 };
 
-/** From v1's hobbies paragraph, cut down, with movies and Valorant added by the user (2026-12-17). TODO: Patricia confirms the wording. */
+/** From v1's hobbies paragraph, cut down, with movies and Valorant added by the user (2026-12-17). Approved by Patricia 2026-12-19. */
 export const hobbies: Hobby[] = [
   {
     title: "Anime and manga",
@@ -89,7 +92,7 @@ export const hobbies: Hobby[] = [
   },
   {
     title: "Games",
-    line: "Genshin Impact, Honkai: Star Rail, Wuthering Waves and Valorant.",
+    line: "Genshin Impact, Honkai: Star Rail, Wuthering Waves, Valorant and more.",
     icon: "gamepad",
   },
   {
