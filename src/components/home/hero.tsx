@@ -49,6 +49,7 @@ export function Hero() {
               width={portrait.width}
               height={portrait.height}
               priority
+              quality={90}
               sizes="(min-width: 768px) 384px, 320px"
               className="aspect-square w-full rounded-[40%_60%_55%_45%/50%_45%_55%_50%] object-cover shadow-soft"
             />

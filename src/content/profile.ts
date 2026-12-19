@@ -13,13 +13,13 @@ export const profile = {
   /** Patricia confirmed this line (2026-12-19). */
   availability: "Open to junior web developer roles",
   /**
-   * From Patricia's graduation pictorial (the seated, angled shot, chosen 2026-12-19). Cropped chest-up to a
-   * square, 960px for the 384px frame at 2.5x. She angles toward the hero text on the left.
+   * From Patricia's graduation pictorial (the hand-on-cheek shot, chosen 2026-12-19). Cropped chest-up to a
+   * square at the crop's full 1240px (no downscale, WebP quality 92); Next serves it at quality 90.
    */
   portrait: {
-    src: "/patricia-arevalo-portrait.webp",
-    alt: "Patricia Arevalo smiling, in a cream Filipiniana top with a pearl necklace and a flower brooch.",
-    width: 960,
-    height: 960,
+    src: "/patricia-arevalo-hero.webp",
+    alt: "Patricia Arevalo smiling with her hand at her cheek, in a cream Filipiniana top with a pearl necklace and a flower brooch.",
+    width: 1240,
+    height: 1240,
   } as { src: string; alt: string; width: number; height: number } | null,
 } as const;
