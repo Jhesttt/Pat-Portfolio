@@ -1,4 +1,4 @@
-import { Blocks, Code, Database, LayoutTemplate, Sparkles, Wrench, type LucideIcon } from "lucide-react";
+import { Code, Cpu, Database, LayoutTemplate, Sparkles, Wrench, type LucideIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -11,7 +11,7 @@ const icons: Record<string, LucideIcon> = {
   "Back end and data": Database,
   Tools: Wrench,
   "AI tools": Sparkles,
-  "Low-code": Blocks,
+  "Beyond the web": Cpu,
 };
 
 export function SkillsSection() {

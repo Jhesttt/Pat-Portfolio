@@ -29,7 +29,6 @@ export function Hero() {
             <ButtonLink href="/projects" icon={<ArrowRight size={20} strokeWidth={2} />}>
               View projects
             </ButtonLink>
-            {/* TODO: the new CV is not ready, so this shows "CV coming soon". See src/content/links.ts. */}
             <CvButton />
           </div>
         </div>

@@ -12,7 +12,7 @@ export const quickFacts: { label: string; value: string }[] = [
   { label: "Degree", value: "BS Computer Engineering, 2025" },
   { label: "Works with", value: "HTML, CSS, JavaScript, WordPress" },
   // Mirrors the current timeline milestone.
-  { label: "Now", value: "Data Analyst at Accenture" },
+  { label: "Now", value: "Trust & Safety New Associate at Accenture" },
   // Mirrors profile.availability.
   { label: "Looking for", value: "A junior web developer role" },
 ];
@@ -68,11 +68,11 @@ export const timeline: Milestone[] = [
   {
     kind: "work",
     period: "May 2026 – Present",
-    // Title as Patricia asked (2026-12-19). Her internal title is Trust & Safety New Associate (CL-13).
-    title: "Data Analyst",
+    // Matches the CV (2026-12-19): her official title, with the analyst function she asked to show in brackets.
+    title: "Trust & Safety New Associate (Data Analyst)",
     org: "Accenture",
     // The data is confidential, so the line stays general. TODO: update the end date if she resigns.
-    note: "Handles about 800 confidential data items a day, and as the team's Sub Captain Tech POC, tracks its tickets, clears blockers and routes issues to the right teams.",
+    note: "Handles about 800 confidential data items a day, and as technical point of contact for a 25-person team, tracks its issues, clears blockers and routes each issue to the team that owns it.",
     current: true,
   },
 ];
