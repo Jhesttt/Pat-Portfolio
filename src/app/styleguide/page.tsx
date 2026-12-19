@@ -1,4 +1,5 @@
 import { ArrowRight, Check, Download, Send, X } from "lucide-react";
+import { notFound } from "next/navigation";
 import { logoOptions } from "@/components/brand/logo-marks";
 import { Badge } from "@/components/ui/badge";
 import { Blob } from "@/components/ui/blob";
@@ -129,6 +130,9 @@ function ContrastTable({ colors, mode }: { colors: Record<string, string>; mode:
 }
 
 export default function StyleguidePage() {
+  // The layout's notFound() alone is not enough: Next renders the page alongside its layout, so without this
+  // guard the whole styleguide ended up in the production 404's HTML.
+  if (process.env.NODE_ENV === "production") notFound();
   const colors = readDesignColors("DESIGN.md");
 
   return (

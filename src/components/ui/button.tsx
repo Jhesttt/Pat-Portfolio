@@ -79,6 +79,14 @@ export function ButtonLink({
       </a>
     );
   }
+  // Files (like the CV PDF) are not routes. Through <Link>, Next prefetches them as pages and logs a 404.
+  if (props.download !== undefined) {
+    return (
+      <a href={href} className={classes} {...props}>
+        {content}
+      </a>
+    );
+  }
   return (
     <Link href={href} className={classes} {...props}>
       {content}
