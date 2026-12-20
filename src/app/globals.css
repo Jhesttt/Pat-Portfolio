@@ -222,7 +222,7 @@
     label[for],
     select {
       cursor:
-        url("/cursors/pointer.svg") 6 4,
+        url("/cursors/pointer.svg") 8 3, /* hotspot at the fingertip of the tilted hand */
         pointer;
     }
 
