@@ -354,7 +354,9 @@ Subtle and purposeful, 150–300ms, ease-out.
 
 - Hero: a fade and 12px rise on load.
 - Scroll reveal: project cards, skill cards and the contact card fade up 12px over 300ms as they enter the viewport, staggered 60ms apart (capped at 5 steps). Anything already on screen at load is never hidden, and nothing is hidden without JavaScript.
-- Float: the hero blobs and skill stickers bob 6px, 2.4s per cycle, twice. Decorative loops stop inside 5 seconds so they need no pause control (WCAG 2.2.2).
+- Float: the hero skill stickers bob 6px, 2.4s per cycle, twice, so they stop inside 5 seconds.
+- Drift: every moving blob (hero, Projects and About heading pairs, the Projects closing card) drifts without end: a 12s cycle of a few pixels, a 3–4° turn and a 2–3% scale, with paired blobs 6s out of step. They pause while off screen. Decision 2026-12-21 (the user, after outside advice): this knowingly passes WCAG 2.2.2's 5-second limit with no pause control. Reduced motion still stops it, and it is kept slow and small so it never pulls the eye from the text.
+- Hero stickers: on hover (mouse and trackpad only) a sticker straightens to 0° and grows to 110% over 200ms, ease-out. They are decorative, not links, so the cursor stays the plain arrow.
 - Wave: the 👋 in the hero greeting waves twice, 0.6s after load.
 - Cards: a 2px hover lift.
 - Buttons: a small press (scale to 0.96) on `:active`.
@@ -363,6 +365,10 @@ Subtle and purposeful, 150–300ms, ease-out.
 - Hobby tiles: lift 4px and tilt 1.5° on hover, alternating left and right, while the icon wiggles once (0.5s).
 
 Under `prefers-reduced-motion: reduce`, all transitions and animations are removed and nothing moves. No scroll hijacking, no parallax, no 3D.
+
+### Cursor
+
+A custom CSS cursor (decision 2026-12-21), not a JavaScript follower, so it never lags the real pointer. `public/cursors/arrow.svg` is an `accent-rose` arrow with a 2px white outline, readable on both themes. `pointer.svg` adds a small heart and marks anything clickable (links, buttons, summaries, labels, selects). Text fields keep the system I-beam. Mouse and trackpad only, and skipped in forced-colors and high-contrast modes, where people depend on their own cursor. Known trade-off: it replaces an enlarged system cursor set in the operating system, and plain text no longer shows the I-beam. The two SVG files hold the only hex values outside the tokens, because cursor images can't read CSS variables. Keep them equal to `accent-rose` and white.
 
 The focus ring is 2px solid `accent-rose` with a 2px offset, on every interactive element.
 

@@ -19,7 +19,7 @@ export function ClosingCta({ secondary = "linkedin" }: { secondary?: "linkedin" 
         {/* Peeks out from behind the card's top-right corner. */}
         <Blob
           tone="mist"
-          className="absolute -right-6 -top-8 -z-10 hidden size-24 opacity-80 motion-safe:animate-float lg:block"
+          className="absolute -right-6 -top-8 -z-10 hidden size-24 opacity-80 motion-safe:animate-drift lg:block"
         />
         <Card tone="lilac" className="flex flex-col items-start gap-md md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col gap-2">

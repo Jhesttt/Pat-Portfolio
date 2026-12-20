@@ -37,10 +37,10 @@ export function Hero() {
 
         <div className="relative isolate mx-auto w-full max-w-[15rem] sm:max-w-[20rem] md:max-w-[24rem]">
           {/* Blobs peek out from behind the portrait and stay inside the content width, so nothing is cut off. */}
-          <Blob tone="blush" className="absolute -bottom-4 -left-4 -z-10 size-3/5 motion-safe:animate-float" />
+          <Blob tone="blush" className="absolute -bottom-4 -left-4 -z-10 size-3/5 motion-safe:animate-drift" />
           <Blob
             tone="sky"
-            className="absolute -right-4 -top-4 -z-10 size-1/2 motion-safe:animate-float motion-safe:[animation-delay:400ms]"
+            className="absolute -right-4 -top-4 -z-10 size-1/2 motion-safe:animate-drift motion-safe:[animation-delay:-6s]"
           />
           {portrait ? (
             <Image
@@ -69,7 +69,8 @@ export function Hero() {
             <span className="inline-block origin-[70%_80%] motion-safe:animate-wave">👋</span>
           </p>
 
-          {/* Skill stickers. Decorative: the Skills section lists the same tools as text. */}
+          {/* Skill stickers. Decorative: the Skills section lists the same tools as text. On hover (mouse only) a
+              sticker straightens and grows a little; it is not a link, so the cursor stays the plain arrow. */}
           {stickerPlacement.map((place, i) => {
             const label = profile.heroStickers[i];
             if (!label) return null;
@@ -77,7 +78,7 @@ export function Hero() {
               <span
                 key={label}
                 aria-hidden="true"
-                className={`absolute rounded-full bg-surface-white px-3 py-1.5 text-body-sm font-bold text-accent-blue shadow-soft motion-safe:animate-float ${place}`}
+                className={`absolute rounded-full bg-surface-white px-3 py-1.5 text-body-sm font-bold text-accent-blue shadow-soft motion-safe:animate-float motion-safe:transition-[rotate,scale] motion-safe:duration-200 motion-safe:ease-out motion-safe:hover:rotate-0 motion-safe:hover:scale-110 ${place}`}
               >
                 {label}
               </span>

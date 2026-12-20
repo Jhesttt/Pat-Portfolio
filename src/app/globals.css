@@ -46,8 +46,14 @@
   --duration-base: 200ms;
   --duration-slow: 300ms;
   --animate-rise: rise-in var(--duration-slow) var(--ease-out) both;
-  /* Decorative loops stop after two cycles (4.8s), inside the 5 seconds WCAG 2.2.2 allows without a pause control. */
+  /* Short decorative loops (stickers, greeting) stop after two cycles (4.8s), inside WCAG 2.2.2's 5 seconds. */
   --animate-float: float 2.4s ease-in-out 2;
+  /*
+   * The blobs drift without end (decision 2026-12-21): slow and small so it never pulls the eye from the text,
+   * paused while off screen (LoopPauser) and removed under reduced motion. This knowingly goes past WCAG 2.2.2's
+   * 5 seconds without a pause control; see DESIGN.md, Motion.
+   */
+  --animate-drift: drift 12s ease-in-out infinite;
   --animate-wave: wave 1.2s ease-in-out 0.6s 2;
   /* A quick one-off wiggle for hover, used on the hobby icons. */
   --animate-wiggle: wiggle 0.5s ease-in-out;
@@ -65,6 +71,25 @@
     }
     75% {
       rotate: -4deg;
+    }
+  }
+
+  @keyframes drift {
+    0%,
+    100% {
+      translate: 0 0;
+      rotate: 0deg;
+      scale: 1;
+    }
+    33% {
+      translate: 6px -8px;
+      rotate: 4deg;
+      scale: 1.03;
+    }
+    66% {
+      translate: -5px 4px;
+      rotate: -3deg;
+      scale: 0.98;
     }
   }
 
@@ -177,6 +202,36 @@
 }
 
 @layer base {
+  /*
+   * Custom cursor (decision 2026-12-21): a rose arrow with a white outline, plus a heart on anything clickable.
+   * Mouse and trackpad only. Skipped in forced-colors and high-contrast modes, where people rely on their own
+   * cursor. Text fields keep the system I-beam. Utilities (cursor-progress, cursor-not-allowed) still win,
+   * because they sit in a later layer.
+   */
+  @media (pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference) {
+    html {
+      cursor:
+        url("/cursors/arrow.svg") 6 4,
+        auto;
+    }
+
+    a[href],
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    summary,
+    label[for],
+    select {
+      cursor:
+        url("/cursors/pointer.svg") 6 4,
+        pointer;
+    }
+
+    input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="reset"]),
+    textarea {
+      cursor: text;
+    }
+  }
+
   html {
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
@@ -401,4 +456,12 @@ html:has(.drawer[open]) {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/*
+ * LoopPauser marks looping decorations that are off screen, so they stop costing frames. Unlayered on purpose:
+ * the animate-drift utility's `animation` shorthand would reset the play state from inside any layer.
+ */
+[data-loop][data-offscreen] {
+  animation-play-state: paused;
 }
