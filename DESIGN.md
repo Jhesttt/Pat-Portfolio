@@ -356,7 +356,7 @@ Subtle and purposeful, 150–300ms, ease-out.
 - Scroll reveal: project cards, skill cards and the contact card fade up 12px over 300ms as they enter the viewport, staggered 60ms apart (capped at 5 steps). Anything already on screen at load is never hidden, and nothing is hidden without JavaScript.
 - Float: the hero skill stickers bob 6px, 2.4s per cycle, twice, so they stop inside 5 seconds.
 - Drift: every moving blob (hero, Projects and About heading pairs, the Projects closing card) drifts without end: a 12s cycle of a few pixels, a 3–4° turn and a 2–3% scale, with paired blobs 6s out of step. They pause while off screen. Decision 2026-12-21 (the user, after outside advice): this knowingly passes WCAG 2.2.2's 5-second limit with no pause control. Reduced motion still stops it, and it is kept slow and small so it never pulls the eye from the text.
-- Hero stickers: on hover (mouse and trackpad only) a sticker straightens to 0° and grows to 110% over 200ms, ease-out. They are decorative, not links, so the cursor stays the plain arrow.
+- Hero stickers and the "Hello, I'm Pat!" bubble: on hover (mouse and trackpad only) each straightens to 0° and grows to 110% over 200ms, ease-out. The bubble's 👋 also plays the 0.5s wiggle on an inner span, so the intro wave on its outer span doesn't replay when the pointer leaves. All of them are decorative, not links, so the cursor stays the plain arrow.
 - Wave: the 👋 in the hero greeting waves twice, 0.6s after load.
 - Cards: a 2px hover lift.
 - Buttons: a small press (scale to 0.96) on `:active`.

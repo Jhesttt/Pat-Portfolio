@@ -60,13 +60,17 @@ export function Hero() {
             </div>
           )}
 
-          {/* Greeting bubble, carried over from v1's "Hello, I'm Pat!". Decorative: the h1 already names her. */}
+          {/* Greeting bubble, carried over from v1's "Hello, I'm Pat!". Decorative: the h1 already names her. On hover
+              (mouse only) it straightens and grows like the stickers, and the hand waves again. The hover wave sits on an
+              inner span so the intro wave on the outer span does not replay when the pointer leaves. */}
           <p
             aria-hidden="true"
-            className="absolute -left-4 top-2 flex rotate-[-4deg] items-center gap-1.5 rounded-lg rounded-bl-sm bg-surface-white px-3 py-2 font-display text-body-md font-semibold text-ink shadow-soft sm:-left-10 sm:top-4 sm:text-body-lg"
+            className="group absolute -left-4 top-2 flex rotate-[-4deg] items-center gap-1.5 rounded-lg rounded-bl-sm bg-surface-white px-3 py-2 font-display text-body-md font-semibold text-ink shadow-soft sm:-left-10 sm:top-4 sm:text-body-lg motion-safe:transition-[rotate,scale] motion-safe:duration-200 motion-safe:ease-out motion-safe:hover:rotate-0 motion-safe:hover:scale-110"
           >
             {profile.greeting}
-            <span className="inline-block origin-[70%_80%] motion-safe:animate-wave">👋</span>
+            <span className="inline-block origin-[70%_80%] motion-safe:animate-wave">
+              <span className="inline-block origin-[70%_80%] motion-safe:group-hover:animate-wiggle">👋</span>
+            </span>
           </p>
 
           {/* Skill stickers. Decorative: the Skills section lists the same tools as text. On hover (mouse only) a
